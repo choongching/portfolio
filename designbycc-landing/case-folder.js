@@ -1,5 +1,7 @@
 /* The "Case studies" folder card (CC, 2026-11-26), built in the motion studio's Folder tab
-   (docs/studio/folder.js, which imports this file) and mounted on the site on every `.js-a-folder`.
+   (docs/studio/folder.js, which imports this file). On the site from #115 until 2026-11-29, when the
+   drawer (case-drawer.js, #121) replaced it: site.js no longer imports this file, and no slide has
+   `.js-a-folder` any more, so its mount below finds nothing. Kept for the studio's Folder tab.
    A folder with paper case study sheets inside and a frosted glass front. Closed, the papers' top
    edges peek; a click (a tap) snaps it open, the folder comes a little closer and the papers float
    up; hovering a paper lifts it, the others drop a little under a light wash; a click on the folder

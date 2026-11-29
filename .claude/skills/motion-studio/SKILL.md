@@ -1,6 +1,6 @@
 ---
 name: motion-studio
-description: CC's motion studio (pnpm studio, localhost:8080/__studio/): a design canvas with the real site in a desktop and a phone frame, to watch and tweak the home intro (logo flies home, menu, cards come in, intro lines) and the look (the intro card's text size, line spacing, padding and width, and its round arrow; header logo size; card corners, colours, border, shadow and spacing; page colour), plus a Page tab (every object on the phone page), a Folder tab (the Case studies folder card) and a Drawer tab (its successor, studio only). Use when CC wants to change the intro's timing or easing, the card style, or to extend or fix the studio.
+description: CC's motion studio (pnpm studio, localhost:8080/__studio/): a design canvas with the real site in a desktop and a phone frame, to watch and tweak the home intro (logo flies home, menu, cards come in, intro lines) and the look (the intro card's text size, line spacing, padding and width, and its round arrow; header logo size; card corners, colours, border, shadow and spacing; page colour), plus a Page tab (every object on the phone page), a Drawer tab (the live Case studies drawer: its dials save straight into the site card) and a Folder tab (the old blue folder, studio only). Use when CC wants to change the intro's timing or easing, the card style, or to extend or fix the studio.
 ---
 
 # Motion studio
@@ -18,9 +18,9 @@ is already running, just open that address). Decisions and options looked at:
 | `designbycc-landing/site-design.css` | Generated from the look by Save, loaded after `styles.css`. Don't edit by hand. |
 | `docs/studio/index.html`, `studio.js` | The studio. |
 | `docs/studio/page.js`, `tweaks.mjs` | The Page tab and its per-object tweaks. |
-| `docs/studio/folder.js` | The Folder tab; the card is `designbycc-landing/case-folder.js` (`case-studies-folder` skill). |
-| `docs/studio/drawer.js`, `paper.js`, `proto.js` | The Drawer tab (branch `feat/studio-drawer`), its paper texture shader, and the shared canvas/states/inspector shell both prototype tabs use (`case-studies-folder` skill). |
-| `docs/studio/write-defaults.mjs` | The Folder and Drawer panels' Save: the changed values into `FOLDER_DEFAULTS` / `DRAWER_DEFAULTS`, in place. |
+| `docs/studio/drawer.js`, `proto.js` | The Drawer tab (the card itself is `designbycc-landing/case-drawer.js`, its paper shader `designbycc-landing/paper.js`) and the shared canvas/states/inspector shell both card tabs use (`case-studies-folder` skill). |
+| `docs/studio/folder.js` | The Folder tab: the old blue folder (`designbycc-landing/case-folder.js`), no longer on the site. |
+| `docs/studio/write-defaults.mjs` | The Drawer and Folder panels' Save: the changed values into `DRAWER_DEFAULTS` (`case-drawer.js`: **the live card**, so its own PR) / `FOLDER_DEFAULTS`, in place. |
 | `docs/studio/write-site-design.mjs` | Save: checks the shape, writes the two files and the page colour on `index.html`'s `<body>`. |
 | `vite.site.config.ts` → `motionStudio()` | The dev-only route: `/__studio/`, `/__studio/design`, `/__studio/save`, `/__studio/save-defaults`. |
 
@@ -32,8 +32,8 @@ is already running, just open that address). Decisions and options looked at:
   intro card opens its text). **H** hides the selection outlines. CC found the first layout, with
   one mixed list and a long floating toolbar, hard to use ("where are they?"): keep it simple.
 - **Page:** the phone page laid flat, Figma-lite (below).
-- **Folder:** the Case studies folder card on its own canvas: the `case-studies-folder` skill.
-- **Drawer:** the drawer prototype, two looks (Index, Tab) side by side in Dribbble 4:3 frames (same skill).
+- **Drawer:** the live Case studies drawer on its own canvas: two looks (Index, the one on the site; Tab) in Dribbble 4:3 frames, every state and eight cover ideas below. The `case-studies-folder` skill.
+- **Folder:** the old blue folder (same skill), kept for reference.
   Tabs with their own canvas (`page`, `folder`, `drawer`) hide the frames, the timeline and Save.
   **⌘\\** (or "Hide panels") hides both side panels, for screen recording.
 
@@ -85,12 +85,24 @@ Style and Page tabs keep their own look.
   `fill`, `fillW`, `gap`, `dy`, `place`). The Drawer uses it for every state and the Dribbble
   cover ideas (`case-studies-folder` skill). Fit still frames only the live row.
 
-## Folder tab
+## The Style tab's Cards panel (design-tool rows)
 
-`docs/studio/folder.js` (`createFolder`): both card sizes on a pan/zoom canvas, states on the left
-(Closed, Open, each case study lifted), dials on the right, Play (Space). It draws the real card
-from `designbycc-landing/case-folder.js`; the dials only preview, in that browser. Everything about
-the card itself, CC's decisions and its gotchas: the `case-studies-folder` skill.
+CC, 2026-11-29: "make them clearer … keep copy labels simple … SaaS UX UI patterns". The Cards
+layer reads like a design tool's inspector: **Shape & spacing** (Corners, Gap), **Fill** (Light
+card, Dark card "Also text"), **Outline** (colour and width on one row), **Shadow** (preset tiles
+that show their shadow; the fine controls fold under **Adjust**, which opens by itself when no
+preset matches). Row types in `LAYERS` beyond `num` / `color` / `ease` / `bezier`:
+
+- `pair`: `{ type: "pair", label, a, b }`, two compact `field()`s on one row; a field is
+  `{ k, dev: "desktop" | "phone" }` (a device icon) or `{ k, pre: "X", title: "Across" }` (a letter
+  with a tooltip), plus `min`, `max`, `step`, `unit`, and `scale` (100 shows 0–1 as a %). Drag the
+  prefix to scrub; arrow keys step, Shift ×10.
+- `stroke`: `{ type: "stroke", label, color: key, width: field }`, a swatch and a field.
+- `color` takes `hint` (a small line under the label). A section takes `fold: "Adjust"` (its rows
+  under a disclosure, after its `presets`).
+- `keysOf(r)` lists the keys a row edits; section Reset, the changed counts and the bold labels
+  use it, so a two-key row counts both. The other Style and Motion layers still use plain rows;
+  give them the same treatment when CC asks (Intro card text has 15 rows in a flat list).
 
 ## How it reaches the site
 

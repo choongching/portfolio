@@ -1,226 +1,184 @@
 ---
 name: case-studies-folder
-description: The "Case studies" folder card on designby.cc (designbycc-landing/case-folder.js): a blue 3D-looking folder in the slider that a click (tap) opens, its papers floating up, the hovered paper lifting with a playful tilt. Use when CC wants to change the folder's look or motion, name the case studies or give them covers, make a paper open a case study page, move or hide the card, or when the folder misbehaves (jumps, won't open, clipped papers, janky). Also the Drawer, its studio-only successor (docs/studio/drawer.js): a flat file drawer that slides out towards you, ear-tabbed files, two closed looks, seven front layouts, a shader paper texture, and a click that brings a file to the front.
+description: The "Case studies" card on designby.cc, the brown file drawer (designbycc-landing/case-drawer.js, live since 2026-11-29, #120-#123), and its design tab in the motion studio (Drawer). Flat when shut and sitting on the slider's bottom line; a click slides it towards you, hover lifts a file, a click brings a file to the front with a "Coming soon" stamp. Use when CC wants to change the drawer's look, size or motion, name the case studies or give them covers, make a paper open a case study page, saves dials from the studio, wants Dribbble frames or covers, or when the drawer misbehaves (floating, cropped papers, papers behind the front, stuck hover, janky). Also the blue folder it replaced (case-folder.js, studio Folder tab only).
 ---
 
-# Case studies folder
+# Case studies drawer
 
-The 4th card on the home slider (#115), designed with CC in the motion studio's **Folder** tab
-(2026-11-26). One module draws it everywhere:
-
-| File | Role |
-|---|---|
-| `designbycc-landing/case-folder.js` | **The card.** `FOLDER_DEFAULTS` (CC's chosen values: the site uses these), `createFolderCard(S, width, { touch, reduced })`, `FOLDER_CSS`, and the site mount on every `.js-a-folder`. |
-| `designbycc-landing/index.html` | The slide in both trees: `.c-slider-folder`, `--item-width: 589px`, `--aspect-ratio: 106%`, `.a-folder.js-a-folder` inside. |
-| `designbycc-landing/styles.css` | `.a-folder` (fills the box) and `.c-slider-folder__box` (`pointer-events: auto`: unlike other media boxes, it takes clicks). |
-| `docs/studio/folder.js` | The studio's Folder tab: both card sizes on a canvas, states, dials, Play. Dials preview only, in that browser (`localStorage["studio-folder-5"]`). |
-
-`pnpm studio` → http://localhost:8080/__studio/ → **Folder**. To change the live card, copy the
-values CC settles on into `FOLDER_DEFAULTS` (the inspector marks changed rows in bold).
-
-## How it works
-
-- **Layers, back to front:** ground shadows (soft + contact) · the "hand" (tilts/presses) → the
-  rig (opens, comes closer) → back panel with a tab (SVG) · papers (`.fo-sheet` → `.fo-paper` →
-  `.fo-wash`) · glass front (`.fo-front` → `.fo-glass`, `backdrop-filter` frost, title).
-- **Depth without `preserve-3d`:** each layer has its own `perspective()` aimed at one vanishing
-  point (`vp`), so DOM order does the stacking and the glass can blur what's behind it.
-- **Units:** u = 1% of the card's width. One set of values fits the desktop design size (589,
-  scaled by the slider) and the phone column (~350). The mount rebuilds only when the box's
-  width changes by 1 px or more (the phone engine nudges widths by 0.1 px every frame).
-- **States:** closed (papers peek `peekC`) → `open` (front snaps forward `back.out(2)` 0.3 s, the
-  folder comes closer, papers float up and bob) → `pulled` = one paper lifted (others drop
-  `sink` and get the light `wash`; the lifted one tips `twist` and follows the mouse in 3D).
-- **Input:** mouse (`(hover: hover) and (pointer: fine)`): hover lifts and tilts the closed folder
-  and shadows slide away from the pointer, press sinks it, click opens, hover a paper lifts it.
-  Touch: tap opens, tap a paper lifts it. Click/tap the folder or anywhere else closes it;
-  scrolling it off screen shuts it quietly. Keyboard: it's a `role="button"`, Enter/Space.
-  A pointer that travelled more than 6 px (a slider drag) isn't a click.
-- **Reduced motion:** `CALM` overrides: opens and closes at once, no travel, bob, tilt or spring.
-
-## CC's decisions (don't undo without asking)
-
-1. Opening is a **click**, not hover (hover opening was tried first). Closed must look shut and
-   neat, with only the papers' top edges showing.
-2. Papers **float up** and hang mid-air; the hovered one **lifts higher**. The papers behind it
-   move up too, so they stay reachable.
-3. Focus on the hovered paper: the others get a **light wash and drop a little**. A fade (see-
-   through) with the hovered paper brought to the top was rejected: "the layers stay".
-4. **Playful:** the lifted paper tips and follows the mouse; a quick **snap** opening; the whole
-   folder **comes a little closer** to the viewer; realistic two-layer shadow; 3D tilt and press.
-5. No card fill, no round arrow, blue `#4a8fe7`. Placeholder papers ("Case study 1, 2, 3") until
-   CC names them; a paper click does nothing yet.
-
-References CC gave: their own folder → wallet mockup, a Dribbble file-drawer video, a frosted
-"Wrap Designs" folder. The record of every round: `docs/devlog.md` (`feat/case-study-folder`,
-`feat/case-study-card`).
-
-## Recipes
-
-- **Name the case studies / covers:** the paper markup is built in `createFolderCard` (`.fo-head`
-  title + mono number, `.fo-thumb`). Take names from CC only (`write-cc-copy`); give each paper
-  its data (an array next to `FOLDER_DEFAULTS`) rather than `Case study ${c}`. Covers go in
-  `public/media/`, as `.fo-thumb` backgrounds or an `<img>` with `object-fit: cover`.
-- **A paper opens a case study page:** follow `slider-page-transitions` § "add a card that opens
-  its own page" for the `.page-layer` and `PAGES`, then call the page transition from the paper
-  click (today the click handler ignores papers on desktop; on touch the first tap lifts, so open
-  on the second). Keep `preventDefault` on intercepted clicks.
-- **Move or hide the card:** `slider-page-transitions` (both trees, same place; park it in the
-  `<template class="js-hidden-cards">` to hide, as Pipeline is).
-
-## Checks
-
-- Headless (`drive-headless`), real input, against `?opening=0` (or wait ~14 s on `/`): wheel until
-  the folder's centre is where you want it, read the paper rects with an `eval`, then `move` /
-  `click` to those coordinates in a second run (positions shift as the slider eases). Assert
-  `.fo-card.is-open`, `.fo-sheet.on`, and that the folder's x **doesn't change on click**.
-- iPhone: `--device iphone`; bring it to the middle with `window.scrollBy` in an `eval`, then `tap`.
-- `check-slider.mjs` desktop and `--mobile`, `check-close.mjs` both; build and check no studio
-  code ships (`grep createFolder\b dist/assets/*.js` finds nothing).
-- Cost: open it and run `metrics` (the bob is ~85 ms/s busy, 60 fps); closed it costs nothing.
-
-## Gotchas met
-
-- **The slider jumped on the first click (#117):** the folder takes focus, and the desktop
-  engine's `focusin` → `reveal()` scrolled it to 45%. Fixed engine-wide: reveal only on
-  `:focus-visible`. Any focusable thing inside a card would have done the same.
-- GSAP: staggered tweens with `overwrite: "auto"` can land late and undo a newer state, so position
-  tweens use `overwrite: true`. The wash/fade on a paper that also bobs must not use `true` (it
-  would kill the bob): use `"auto"` or a separate element (`.fo-wash`).
-- A settle tween with `overwrite: true` on the papers cancelled their fade back to full; the
-  settle tween now doesn't overwrite.
-- An inner function named `light` shadowed the colour helper `light()`, and the card threw on
-  build ("Cannot access 'card' before initialization"): keep helper names distinct.
-- Papers must be tall enough (`sheetH` 44u) that their bottoms stay behind the glass when floating.
-- The document-level "click outside closes" listener is removed in `kill()`; rebuilds call it.
-
-# The Drawer (the next design; studio only, branch `feat/studio-drawer`)
-
-CC wasn't happy with the polished 3D folder and asked to "re-imagine a drawer file container"
-(2026-11-27/28): flat when shut, a click slides the whole drawer towards you in a one-point
-perspective, the files inside; a click on a file brings it out to the front. It lives only in the
-studio's **Drawer** tab until CC picks a look to replace the folder on the site (a separate PR then).
+The 3rd visible card on the home slider (after the intro and the Trustana video). Designed with
+CC in the motion studio's **Drawer** tab (2026-11-27 to 29), live since #121 (2026-11-29). It
+replaced the blue folder (#115, see the end). One module draws it on the site and in the studio:
 
 | File | Role |
 |---|---|
-| `docs/studio/drawer.js` | `DRAWER_DEFAULTS`, `DRAWER_CSS`, `createDrawerCard(S, width, { touch })`, `createDrawer()` (the tab: states, dials, frames). |
-| `docs/studio/paper.js` | `paperTile()`: a WebGL fragment shader that paints one seamless paper tile (cached image URL). |
-| `docs/studio/proto.js` | `createProtoTab()`: the canvas, states and the inspector (dials, search, tabs, the Save bar) shared by the Folder and Drawer tabs (`motion-studio` skill). Frames can be fixed boxes (`box: [1200, 900]`, Dribbble 4:3). `gallery(S)`: rows of static frames below the live ones; a frame with `compose` holds several cards, auto-laid out on what `contentOf(el)` says is drawn. |
-| `docs/studio/write-defaults.mjs` | The panel's **Save** (⌘S): rewrites only the changed values inside `DRAWER_DEFAULTS` / `FOLDER_DEFAULTS`, in place. |
-| `drawer-reach.json` (here) | `drive.mjs` steps: open, then check every tab hit-tests to its own file before and after lifting files 1 and 2. Change the card index `[1]` (0, 1 = the two looks). |
+| `designbycc-landing/case-drawer.js` | **The card.** `DRAWER_DEFAULTS` (the site uses them as they are; the studio's Save rewrites them), `DRAWER_CSS`, `createDrawerCard(S, width, { touch })`, `CALM` (reduced motion), and the site mount on every `.js-a-drawer`. |
+| `designbycc-landing/paper.js` | `paperTile()`: a WebGL fragment shader that paints one seamless paper tile (cached image URL) for the front. |
+| `designbycc-landing/index.html` | The slide in both trees: `.c-slider-folder` (class names kept from the folder), box `--aspect-ratio: 114%` (= `ratio` 1.14), `.a-folder.js-a-drawer` inside. The desktop `--item-width` is set by `case-drawer.js` from `siteW`. |
+| `designbycc-landing/styles.css` | `.a-folder` fills the box; `.c-slider-folder__box` takes clicks (`pointer-events: auto`) and is `overflow: visible` (a file rising to the front passes the box's top; the card clips itself). |
+| `designbycc-landing/site.js` | Imports `case-drawer.js` **before** `main.js`, so `siteW` is on the slide before the slider measures it. |
+| `docs/studio/drawer.js` | The studio's Drawer tab: looks, states, the dials (`sections`), static state frames, Dribbble covers. Imports the card from the site file. |
+| `docs/studio/proto.js` | `createProtoTab()`: canvas, states, inspector, Save bar (`motion-studio` skill). `gallery(S)` rows of static frames; `compose` frames auto-laid out on `contentOf(el)`. |
+| `docs/studio/write-defaults.mjs` | The panel's **Save** (⌘S): rewrites only the changed values inside `DRAWER_DEFAULTS` (in `case-drawer.js`) / `FOLDER_DEFAULTS`, in place. |
+| `drawer-reach.json` (here) | `drive.mjs` steps for the studio: open, then check every tab hit-tests to its own file before and after lifting files 1 and 2 (card index `[1]`: 0, 1 = the two looks). |
+
+`pnpm studio` → http://localhost:8080/__studio/ → **Drawer**.
 
 ## How CC hands over changes
 
-CC tunes the dials and presses **Save** (⌘S) in the panel's bottom bar. That rewrites the
-defaults in `docs/studio/drawer.js` (or, on the Folder tab, `designbycc-landing/case-folder.js`:
-the **live card**, so ship that as its own PR). At the start of a turn, check `git status` /
-`git diff` on those files: saved values are there, uncommitted. Log them in the devlog and commit.
+CC tunes the dials and presses **Save** (⌘S) in the panel's bottom bar. That rewrites
+`DRAWER_DEFAULTS` in `designbycc-landing/case-drawer.js`: **the live card**, so every Drawer save
+ships as its own PR (as a Folder save always did). At the start of a turn, check `git status` /
+`git diff` on that file: saved values are there, uncommitted. Log them in the devlog, branch, PR.
 If CC says "take my changes" without saving, read their browser's localStorage `studio-drawer-1`
 (Chrome, on localhost:8080) against `DRAWER_DEFAULTS` and write the difference in.
 
 ## How it works
 
-- **Real 3D box** (`preserve-3d`): back, floor, two walls (sloped with a `clip-path`: full height
-  at the front, low at the back, so the sides show and nothing sticks up). One pose value `t`
-  (0 shut, 1 open) drives the slide, the file spacing and the lens: `perspective = persp / t`, so a
-  shut drawer is flat. `pose.slit` is the hover peek; `pose.fb` / `pose.ftip` the front's bounce;
-  `pose.fwd` the chosen file's shadow.
-- **Files** are SVG paths built by `roundedPath()` (every corner a circular-looking arc): ear tabs
-  with a sloped side, round top corner (`earTop`) and a hollow at the foot (`earFoot`). A lifted
-  or chosen file shows its face: "Case study N" and a picture placeholder.
+- **Real 3D box** (`preserve-3d`): back, floor, two walls (sloped with a `clip-path`). One pose
+  value `t` (0 shut, 1 open) drives the slide, the file spacing and the lens:
+  `perspective = persp / t`, so a shut drawer is flat. `pose.slit` is the hover peek; `pose.fb` /
+  `pose.ftip` the front's bounce; `pose.fwd` the chosen file's shadow.
+- **Sits on the line** (`anchor`, `baseY` 0; CC: it looked "floating way above the rest"): the
+  front's bottom edge stays on the slider's bottom line, shut or open. As the drawer comes towards
+  you, `yAt(t)` lifts it by exactly what the perspective would push the bottom down:
+  `y = -(bottom - vp) · z / P` (z = `slideZ·t` + the front's 0.5 px, P = `persp / t`). Opening
+  grows it upward. `chooseGeometry()` uses `yAt(1)` too.
+- **Size on the site:** `siteW` (736, the other cards are 589) sets the desktop slide's
+  `--item-width`; phones keep the column width. Everything inside is in u = 1% of the card's width,
+  so it scales. The mount rebuilds only when the box's width changes by 1 px or more.
+- **Files** are SVG paths built by `roundedPath()`: ear tabs with a sloped side, round top corner
+  (`earTop`), a hollow at the foot (`earFoot`). A lifted or chosen file shows its face: "Case study
+  N", a picture placeholder and the **stamp**.
 - **Hover a file:** `liftFor()` measures on-screen rects so a lifted file stops just under the next
   file's tab (`reach`); the back file lifts `lastLift`. Pointer events only on the SVG paths.
-- **Click a file** (`choose()` / `putBack()`): it rises clear of the front's lip
-  (`chooseGeometry()`: the highest edge in front of it), then comes towards you (z, `power3.out`)
-  and settles centred and larger (`chooseW`, `chooseY`), its shadow growing. `yDelay` keeps it up
-  until it's in front of the lip, so the arc has no pop. **The drawer never moves**: the paper rises
-  past the card's top edge on the way (`.dr-spill` lifts the card's `overflow: hidden` while a file
-  is out). Click elsewhere or Esc puts it back along the same path. A click on the chosen paper
-  does nothing yet (the next step of CC's sequence: opening the case study).
-- **Two closed looks** (side by side, `compare`; canvas titles "Index" and "Tab"): Index card and
-  Drawer with a tab. Both have a **cover tab** (same ear shape, one SVG reaching into the front so
-  no seam, its own drop-shadow clipped at the base); the file tabs sit to its right (`coverTabW`).
-  The Cabinet look was dropped (2026-11-28); its code is still there, unused.
-- **Seven front layouts** (`frontType`): Editorial (default), Portfolio, Centred, Label, Index card,
-  Bottom line, Original.
-- **The canvas, top to bottom** (Canvas, Card and page, **Every state below**, `stateFrames`):
-  the two live frames (Index, Tab); then a static row per look, every state as its own 1200 × 900
-  frame (Closed, Open, Lifted 1 to 3, In front 1 to 3), held, no hover or click, but following
-  every dial; then the **Cover** row: eight Dribbble cover ideas in the selected look (Open; Open,
-  close up; Lifted; In front; Closed and open; Open and in front; Three steps; Both looks). Each
-  `gallery` row is `{ title, frames }`; the row title sits left of its first frame so it never meets
-  the frame labels at any zoom.
-- **Cover layout = Figma auto layout** (CC: "a bit off centred"): `proto.js` measures what's drawn
-  (`contentOf`: `.dr-front, .dr-scene svg`, not the card's empty room), scales the tallest item to
-  `fill` of the height (0.72) and the row to at most `fillW` of the width (0.84), sets the items in
-  a row `gap` apart, centred, each on the middle line; `dy` nudges, `place: true` positions by hand.
-  It measures once the tab is on screen (`runLayouts()` in `build()` and `show()`): a hidden tab
-  measures zero. Tune a cover by `fill` / `gap` / `dy`, never by hand-placed x and y.
-- **Paper texture** (`paper*` dials): `paperTile()` paints a 512 px seamless tile in six layers
-  (blotches, fibre streaks, loose fibres, grain, specks, an emboss lit from the top left), periodic
-  noise so it tiles. The front gets it as a `z-index: -1` layer (above its colour, under its text):
-  `multiply` on a light front, inverted and `screen` on a dark one. The cover tab gets the same tile
-  as an SVG `<pattern>` offset by the tab's height, so it lines up with the front.
+- **Click a file** (`choose()` / `putBack()`): it rises clear of the front's lip (past the card's
+  top: `.dr-spill` lets go of the card's `overflow: hidden` while a file is out), then comes towards
+  you and settles centred and larger (`chooseW`, `chooseY` 70.5, covering the front's title).
+  **The drawer never moves.** Click elsewhere or Esc puts it back. A click on the chosen paper
+  does nothing yet (next step: open the case study).
+- **The stamp** (`.dr-stamp`, `stamp*` dials): "COMING SOON" (`stampText`), Geist Mono capitals,
+  border plus an inset outline (the paper shows between the lines), tilted `stampAngle`, the site's
+  orange `#f76d18`, inked unevenly by a fractal-noise SVG mask (`--stamp-ink`). It sits on the
+  picture, so it shows when a paper is in front (a lifted paper's picture is behind the front).
+- **Input:** mouse (`(hover: hover) and (pointer: fine)`): hover nudges the shut drawer and shows
+  the "Browse case studies" bubble; click opens; hover lifts a file; click brings it out. Touch:
+  tap opens, tap lifts, a second tap on the same file brings it out. Outside: a chosen file goes
+  back first, the next click closes. Keyboard: `role="button"`, Enter/Space, Esc. A pointer that
+  travelled more than 6 px (a slider drag) isn't a click. Scrolled out of sight, it shuts quietly.
+- **Reduced motion:** `CALM`: everything 40× faster (at once), no knock, bounce, bob, swing or lean.
+- **Paper texture** (`paper*` dials): six layers (blotches, fibre streaks, loose fibres, grain,
+  specks, an emboss), periodic noise so it tiles. On the front as a `z-index: -1` layer:
+  `multiply` on a light front, inverted `screen` on a dark one; on the cover tab as an SVG
+  `<pattern>` offset by the tab's height.
+- **Looks:** the site uses the **Index** look (`card`, set in the mount's `SITE`). The studio also
+  has **Tab** (ink front); seven front layouts (`frontType`, Editorial on the site).
+
+## The studio's Drawer tab
+
+- Live frames: Index and Tab side by side (`compare`), Dribbble 4:3 boxes (`dribbble`); **⌘\\**
+  hides both side panels for recording; Canvas, Preview: "Fit to 800 × 600".
+- Below, static frames (Canvas, Card and page, **Every state below**): a row per look with every
+  state (Closed, Open, Lifted 1 to 3, In front 1 to 3), then a **Cover** row of eight Dribbble cover
+  ideas (Open; Open, close up; Lifted; In front; Closed and open; Open and in front; Three steps;
+  Both looks). Covers are laid out like Figma's auto layout: `proto.js` measures what's drawn
+  (`contentOf`: `.dr-front, .dr-scene svg`), scales the tallest item to `fill` (0.72) of the height
+  and the row to at most `fillW` (0.84) of the width, items `gap` apart, centred; `dy` nudges.
+  Tune a cover with those, never with hand-placed x and y. Layout measures only once the tab is on
+  screen (`runLayouts()` in `build()` and `show()`).
+- Design, **On the site**: Desktop size (`siteW`). Design, **Stamp**. Design, **Drawer**: "Keep
+  the bottom on the line" (`anchor`; to compare with the old float, also set From bottom to 21).
 
 ## CC's decisions (in order; don't undo without asking)
 
 - Shut means **fully shut**: nothing peeks. Hover nudges it out and the files' **ear tips peek
-  evenly**, all at one height ("make it even", a staircase looked weird), blank, no labels.
-- A hover bubble "Browse case studies" grows at the pointer, soft grey, a lively dot tail; it pops
-  on click. Only the **hovered file lifts**; no constant floating; one highlight colour for it.
-- Motion **fast and stiff** (open 0.4 s `power4.out`). At full open a **very subtle, very quick**
-  knock: files tip 0.35°, the front bounces a hair, as part of the open (no pause before it).
-- Ears **low and wide** (height 4.5), spread like CC's index-card references; files sit low when
-  open ("Files show" 2, space 10.5).
-- Fronts after CC's references: no designby.cc on the cover tab ("just keep it blank"). Only words
-  already on the card plus the files' range; never invent front copy.
-- **Click a file:** one smooth arc to the front, fast (out 0.22 s, front 0.38 s, back 0.32 s); it
-  rests low (`chooseY` 66) covering the front and its title, the other tabs peeking behind. **Only
-  the paper moves**: CC rejected the drawer sinking to make room. Every paper in front shows the
-  same UI (title, picture, tab colour).
-- Every state laid out as static frames, "Figma frame static style", a bit below the live ones.
-- Dribbble cover: options explored on the canvas, no words added; Claude's pick was **Lifted**
-  (one object reads at thumbnail size; the motion goes in the shot's video). CC hasn't chosen yet.
-- Canvas titles are one plain word ("Index", "Tab"). Dribbble: 4:3 frames close together; **⌘\\**
-  hides both side panels for recording.
-- CC's tuned defaults (2026-11-28, saved from the dials): Index front dark kraft `#795b3e`, no
-  handle, page `#d4d5d9`; paper strength 0.97, size 44, blotches 1.7, grain 1.65, specks 1.15,
-  tooth 1.4, no fibre streaks or loose fibres (then the front a touch lighter, `#8f7256`); Editorial, title 9.1, small text 3.5; tab numbers
-  "( 01 )", left-aligned; the hovered file's tab turns black, its highlight `#eff5f5`.
+  evenly**, blank, no labels. A hover bubble "Browse case studies" grows at the pointer.
+- Only the **hovered file lifts**; no constant floating; one highlight colour (`#eff5f5`), its tab
+  black. Motion **fast and stiff** (open 0.4 s `power4.out`) with a **very subtle, very quick**
+  knock at full open.
+- Ears **low and wide**; files sit low when open. Fronts: only words already on the card ("Case
+  studies", "Files 01-03"); no designby.cc on the cover tab; never invent front copy.
+- **Click a file:** one smooth arc to the front, fast (out 0.22 s, front 0.38 s, back 0.32 s),
+  covering the front's title. **Only the paper moves.** Every paper in front shows the same UI.
+- The brown **Index** drawer went live (CC, 2026-11-28: "apply the brown folder version to the live
+  site"), dark kraft `#8f7256` with the paper texture, Editorial front, "( 01 )" tabs left-aligned.
+- It **sits on the slider's bottom line** shut and open; **25% larger** on desktop (`siteW` 736,
+  CC's own dial); a rising paper is never cropped.
+- A **"Coming soon" stamp** on every paper until the case studies exist.
+- Dribbble cover: options on the canvas; Claude's pick was **Lifted**; CC hasn't chosen.
+
+## Recipes
+
+- **Name the case studies / covers:** the face is built in `createDrawerCard` (`.dr-face`: the
+  title `Case study ${c}`, the picture box, the stamp). Take names from CC only (`write-cc-copy`);
+  give each file its data (an array next to `DRAWER_DEFAULTS`). Covers go in `public/media/`, as the
+  picture box's background or an `<img>` with `object-fit: cover`. Drop the stamp per file
+  (`stamp: false`, or per-file data) once a case study exists.
+- **A paper opens a case study page:** `slider-page-transitions` § "add a card that opens its own
+  page" for the `.page-layer` and `PAGES`, then call the page transition from the click on the
+  chosen paper (the `if (st.chosen)` branch of the card's click handler; on touch that's the third
+  tap). Keep `preventDefault` on intercepted clicks.
+- **Move or hide the card:** `slider-page-transitions` (both trees, same place).
+- **Change a default by hand:** edit `DRAWER_DEFAULTS`, bump `MIGRATE` in `docs/studio/drawer.js`
+  and add the key to its list, run the audit below.
+
+## Checks
+
+- Headless (`drive-headless`) on `?opening=0`, real input. Wheel until the card's centre is left of
+  900 px, then measure in the same run (positions change as the slider eases). Read tab centres
+  with an `eval` on `.dr-div[data-c="N"] .dr-tabtext`, or `move` / `tap` that selector directly;
+  re-measure after every lift (a lifted file moves its tab, and a stale point hits the file in
+  front). Assert `aria-expanded`, `.dr-div.on`, `.dr-div.chosen`.
+- **On the line:** the front's bottom (`.dr-front` rect) equals the slides' bottoms
+  (`.js-c-slider__item`), shut, hovered, open, lifted and in front; everything drawn
+  (`.dr-front, .dr-scene svg`) stays inside the card box (except a file on its way out).
+- **Not cropped:** shoot ~0.19 s after clicking a file (the top of its rise) and look; list the
+  ancestors with `overflow` other than visible (only the slider container and slider may clip).
+- iPhone: `--device iphone`; `window.scrollBy` the card to the middle in an `eval`, then `tap`.
+- Reduced motion (`--reduced-motion`): fully open within 0.12 s of the click.
+- `check-slider.mjs` desktop and `--mobile`, `check-close.mjs` both; after a size change, cards
+  after the drawer move along (expected), never overlap. Build: no studio code ships
+  (`grep -c "createProtoTab\|save-defaults" dist/assets/*.js` → 0). Then the live site after merge.
 
 ## Gotchas met
 
-- **A `//` note mid-line in `DRAWER_DEFAULTS` swallows every value after it** (hit 5 times: missing
-  durations, files vanishing as NaN paths). Notes go on their own line. After any edit to the
-  defaults run the audit: evaluate the object and list every `S.key` used without a default:
-  `node -e "const s=require('fs').readFileSync('docs/studio/drawer.js','utf8');const D=eval('('+s.match(/export const DRAWER_DEFAULTS = (\{[\s\S]*?\n\});/)[1]+')');console.log([...new Set([...s.matchAll(/\bS\.(\w+)/g)].map(m=>m[1]))].filter(k=>!(k in D)))"`
-  (only `layerShadow`, derived per look, should print).
+- **A `//` note mid-line in `DRAWER_DEFAULTS` swallows every value after it** (hit 5 times). Notes
+  go on their own line. After any edit to the defaults run the audit (only `layerShadow`, derived
+  per look, should print):
+  `node -e "const s=require('fs').readFileSync('designbycc-landing/case-drawer.js','utf8');const D=eval('('+s.match(/export const DRAWER_DEFAULTS = (\{[\s\S]*?\n\});/)[1]+')');console.log([...new Set([...s.matchAll(/\bS\.(\w+)/g)].map(m=>m[1]))].filter(k=>!(k in D)))"`
 - **The studio stores the whole settings object**, so a changed default never reaches a browser
-  that saved before. `createDrawer` deletes a list of keys **once per `MIGRATE` version**: bump
-  `MIGRATE` and add the key when you change a default by hand. (Save from the panel needs no bump:
-  the stored values already equal the new defaults.) In headless tests, set a migrated key by
-  clicking its control, not through `localStorage` before a reload.
-- **`render()` skips the chosen file** (`chosenC`), so a fade it started earlier runs on: jumping
-  from one "in front" state to another left the new paper's title and picture hidden. `choose()`
-  kills tweens on its face, wash, label and path first. `render()` kills only the pose's `"t,slit"`
-  (not `fwd`, which belongs to the choose timeline).
+  that saved before. `createDrawer` deletes a list of keys **once per `MIGRATE` version**. (A Save
+  from the panel needs no bump.) In headless tests, set a migrated key by clicking its control.
+- **Floating:** the old layout left `baseY` 21% below the front for the open drawer to drop into,
+  so the shut drawer hung above the other cards. Fixed by `anchor` (above), not by a smaller gap.
+- **A paper cropped mid-flight:** `.dr-spill` frees the card, but the slide's media box had
+  `overflow: hidden`. Any new wrapper around the card must stay `overflow: visible`.
+- **Stuck hover:** leaving the drawer while a file was out was ignored, so after putting it back and
+  closing, the drawer came back hovered with its bubble. `pointerleave` now notes `hover: false`
+  while a file is out, and a click outside clears hover.
 - **A jump from a shut drawer straight to "in front"** measured the file's depth mid-open, so files
-  2 and 3 landed behind the front (seen once the state frames existed). `change()` now opens the
-  drawer first (at once, or after `openDur` via `pendingChoose` when animated), then `choose()`;
-  any newer change kills `pendingChoose`. With `animate` false, `choose()` renders the others at
-  once too.
-- `gsap.killTweensOf()` can miss a just-created staggered `fromTo` (the bubble stayed up after a
-  quick click): keep a handle on it and `.kill()` that.
-- A hover lean still running at the click left the chosen paper tilted: kill
-  `"x,y,z,rotation,rotationX,yPercent"` on the file in `choose()` and `putBack()`.
-- Absolutely positioned children of the cover tab box are already `-H` above the front: don't
-  offset them again (the tab once floated a tab-height above the front).
-- Inline `transform` beats a stylesheet rule: a layout that repositions the pull needs `!important`.
-- The front's `box-shadow` doesn't follow a tab drawn over it: give the tab its own `drop-shadow`.
-- 1 px lines drawn as a `repeating-linear-gradient` vanish on the zoomed-out canvas: draw each line
-  as its own element (the Index card layout's rules).
-- Never `overflow: hidden` on the front (it's `preserve-3d` and the cover tab sits above it).
-- Studio state jumps call `api.to(stateOf(id))`; every state names `chosen` (0 for none) so Open
-  and Closed put a chosen paper back.
-- Never verify by counting: shoot the canvas zoomed (`--dpr 2` + `clip`) and LOOK, every look.
-  For motion, shoot at dpr 1 (dpr 2 clips came out zoomed) and time frames (60 fps both ways).
+  2 and 3 landed behind the front. `change()` opens the drawer first (at once, or after `openDur`
+  via `pendingChoose`), then `choose()`; any newer change kills `pendingChoose`.
+- **`render()` skips the chosen file** (`chosenC`), so a fade it started earlier runs on: `choose()`
+  kills tweens on its face, wash, label and path first. `render()` kills only the pose's
+  `"t,slit"` (not `fwd`).
+- `gsap.killTweensOf()` can miss a just-created staggered `fromTo` (the bubble): keep a handle and
+  `.kill()` it. A hover lean still running at the click tilts the chosen paper: kill
+  `"x,y,z,rotation,rotationX,yPercent"` in `choose()` and `putBack()`.
+- Cover tab: its children are already `-H` above the front (don't offset again); the front's
+  `box-shadow` doesn't follow it (give the tab its own `drop-shadow`). Never `overflow: hidden` on
+  the front (`preserve-3d`, and the cover tab sits above it).
+- 1 px lines drawn as a `repeating-linear-gradient` vanish when zoomed out: one element per line.
+- Studio state jumps call `api.to(stateOf(id))`; every state names `chosen` (0 for none).
+- Never verify by counting: shoot and LOOK. For motion, shoot at dpr 1 and time frames (60 fps).
+
+# The blue folder (before 2026-11-29; studio Folder tab only)
+
+`designbycc-landing/case-folder.js` (`FOLDER_DEFAULTS`, `createFolderCard`) was the live card from
+#115 to #121; the site no longer loads it. The studio's **Folder** tab (`docs/studio/folder.js`)
+still draws it; a Folder save writes `FOLDER_DEFAULTS` (harmless now, but say so). How it worked:
+layers with their own `perspective()` aimed at one vanishing point (so a `backdrop-filter` glass
+front could blur the papers), papers floating up and bobbing, the hovered one tipping and following
+the mouse, a light wash on the others. CC moved away from it: "move away from the polished 3D
+look". Still true for any card: the **#117 slider jump** (a focusable card scrolled the slider on
+the first click; fixed engine-wide, `reveal()` only on `:focus-visible`). The full record:
+`docs/devlog.md` (`feat/case-study-folder`, `feat/case-study-card`).
