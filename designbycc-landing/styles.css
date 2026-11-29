@@ -203,6 +203,9 @@ a {
 .c-slider-folder__box.c-slider-image__image,
 .c-slider-folder__box.c-slider-responsive-image__image {
   pointer-events: auto;
+  /* a file on its way to the front rises past the card's top edge: the drawer card clips itself
+     (and lets go only while a file is out), so the box mustn't crop it (CC, 2026-11-29) */
+  overflow: visible;
 }
 
 /* Live SVG media (linkedin-spiral.js) — CC's LinkedIn sticker. Transparent

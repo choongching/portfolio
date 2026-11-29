@@ -53,6 +53,21 @@ file brought to the front rests a little lower to keep covering the front's titl
 front": the front's bottom at the cards' line (850 = 850; phone 596 = 596), everything inside the
 card box; 60 fps; `check-slider.mjs` unchanged (only this card differs), `--mobile` PASS.
 
+**Then, bigger, with a dial (CC: "make the folder size 25x larger on the desktop slider", read as
+25%; then "or, enable a control in the side panel for me to adjust"):** `DRAWER_DEFAULTS.siteW`
+(736, was 589 like the other cards), in the panel as Design, **On the site**, **Desktop size**
+(480 to 880 px). `case-drawer.js` sets the desktop slide's `--item-width` from it before `main.js`
+builds the slider (`site.js` imports it first); phones keep their column width. Save writes it like
+any dial (tested: saved 650, the card measured 478 px wide on screen instead of 539, restored).
+`check-slider.mjs` PASS (the cards after it move along, no overlaps).
+
+**And a paper cropped mid-flight (CC: "the floating upwards paper are getting cropped"):** on its
+way to the front a file first rises until its bottom clears the lip, past the card's top edge. The
+card lets go of its own clipping then (`.dr-spill`), but the slide's media box
+(`.c-slider-folder__box`) still had `overflow: hidden`. That box is `overflow: visible` now (the
+card clips itself). Shot at the top of the rise: whole, tab included. Phone tree: nothing else
+clips. Both slider checks PASS.
+
 ---
 
 ## Where we are — updated 2026-11-25

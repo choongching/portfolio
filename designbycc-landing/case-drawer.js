@@ -20,6 +20,9 @@ export const DRAWER_DEFAULTS = {
   // the front's bottom edge stays on the slider's bottom line, shut or open: opening grows it upward (CC,
   // 2026-11-29: shut, it floated "way above the rest of other items"; it sat baseY 21 up to leave room to drop)
   anchor: true,
+  // on the site: the desktop slider card's width, in the slider's design px (the other cards are 589; CC,
+  // 2026-11-29: "25% larger", then "a control in the side panel for me to adjust"). Phones keep the column width
+  siteW: 736,
   front: "#141414", inside: "#2a2a2a", ink: "#141414", label: true, handle: false,
   // the closed look (CC asked for three to compare, 2026-11-27): "card" or "tab". The cabinet drawer was
   // dropped from the canvas (CC, 2026-11-28: "we don't need it"); its code stays, unused
@@ -836,6 +839,8 @@ function mount(box) {
   new IntersectionObserver(([e]) => { if (!e.isIntersecting && card && (card.state.open || card.state.hover)) card.to({}, false); }).observe(box);
 }
 if (typeof document !== "undefined") {
+  // its size on the desktop slider, set before main.js builds the slider (site.js imports this file first)
+  document.querySelectorAll(".js-c-slider .c-slider-folder").forEach((a) => a.style.setProperty("--item-width", `${DRAWER_DEFAULTS.siteW}px`));
   const boxes = document.querySelectorAll(".js-a-drawer");
   if (boxes.length) { addStyles(); boxes.forEach(mount); }
 }
