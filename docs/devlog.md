@@ -7,6 +7,28 @@ Newest first. Started at #33; earlier work is in `git log` only.
 
 ---
 
+## 2026-11-29 — (`feat/studio-cover-padding`) · Studio: a bottom gap under the drawer in the two Live frames
+
+**Why:** CC, of the Drawer tab's two live Dribbble frames (Index, Tab): "i want them to have more
+bottom gaps, so that they look presentable, just for these two, not affecting the rest". (A first
+reading, a bottom padding for the "Closed and open" cover, was reverted.)
+
+**What:** `liveBottom` (110 px; studio only, in `DRAWER_DEFAULTS`), Canvas, **Live frames**,
+Bottom gap. The live frames' card stands that far above the frame's bottom (`padBottom` on a box
+frame in `proto.js`) and is drawn shorter to fit, its top still 10 px down, so a file rising out of
+the drawer isn't cut off at the frame's top (the card's own top room is where it rises). The state
+rows, the covers and the site don't change.
+
+**Checked:** headless: 110 px under the front in both frames; open, lifted and in front keep at
+least 180 px above.
+
+Also exported for CC (not in the repo): the "Closed and open" cover at 2400 × 1800. The studio
+re-fits its canvas after a manual zoom, and `drive.mjs` clips at dpr 2 come out zoomed, so the
+export moves the frame's stage out of the canvas into a fixed layer at `scale(2)` and captures at
+dpr 1 in a 2400 × 1800 window.
+
+---
+
 ## 2026-11-29 — (`docs/tidy-skills-folder`) · Skills and docs tidied after the Case studies folder and drawer
 
 **Why:** CC: "let's tidy up our skills after we've done the folder animation part".
