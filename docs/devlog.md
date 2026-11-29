@@ -41,6 +41,18 @@ desktop and mobile PASS. Build: no studio code in the bundle; the bundle grows 6
 gzipped (the drawer and its shader replace the folder). Studio: Drawer (26 frames) and Folder tabs
 load; Save writes the new file.
 
+**Then (2026-11-29), sitting on the line:** CC: the drawer "looks like it's floating way above the
+rest", but it mustn't be cropped and the opening must stay nice. Shut, its front sat 21% of the
+card's width above the slider's bottom line: room it needed to come forward and drop onto the line
+as it opened. Now its bottom edge stays on the line in every state (`anchor`, on by default; panel:
+Drawer, **Keep the bottom on the line**; `baseY` 21 → 0): as it comes towards you, `yAt(t)` lifts
+it by exactly what the perspective would have pushed the bottom down, `-(bottom - vp) · z / P`, so
+it grows upward instead (the whole thing about 120 px lower than before, with more room above). The
+file brought to the front rests a little lower to keep covering the front's title (`chooseY`
+66 → 70.5). `MIGRATE` 2026-11-29b. Measured on the site: shut, hovered, open, every lift and "in
+front": the front's bottom at the cards' line (850 = 850; phone 596 = 596), everything inside the
+card box; 60 fps; `check-slider.mjs` unchanged (only this card differs), `--mobile` PASS.
+
 ---
 
 ## Where we are — updated 2026-11-25
