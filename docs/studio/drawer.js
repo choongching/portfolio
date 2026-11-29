@@ -66,9 +66,7 @@ export function createDrawer({ canvas, onZoom }) {
         { ...one("Open, close up", { open: true }, 1450), fill: 1.1, fillW: 1.3, dy: -90 },
         one("Lifted", { open: true, pulled: 2 }, 1150),
         one("In front", { open: true, pulled: 2, chosen: 2 }, 1050),
-        // both drawers on one bottom line, S.coverBottom above the frame's bottom (CC, 2026-11-29: "adjust the bottom
-        // padding … just for these two", this frame only)
-        { ...row("Closed and open", 720, 90, [{}], [{ open: true }]), bottom: S.coverBottom },
+        row("Closed and open", 720, 90, [{}], [{ open: true }]),
         row("Open and in front", 720, 90, [{ open: true }], [{ open: true, pulled: 2, chosen: 2 }]),
         row("Three steps", 500, 60, [{}], [{ open: true, pulled: 2 }], [{ open: true, pulled: 2, chosen: 2 }]),
         row("Both looks", 720, 90, [{ open: true }, { look: "card" }], [{ open: true }, { look: "tab" }]),
@@ -167,8 +165,6 @@ export function createDrawer({ canvas, onZoom }) {
           num("chooseW", "Size in front", 50, 100, 1, "%"), num("chooseY", "Rests at", 30, 70, 1, "% down"), num("chooseShadow", "Shadow", 0, 2, 0.05),
           sub("Timing"), num("chooseUp", "Out of drawer", 0.1, 1, 0.01, "s"), num("chooseDur", "To the front", 0.2, 1.5, 0.01, "s"), num("backDur", "Putting back", 0.2, 1.5, 0.01, "s")),
         // ---- Canvas ----
-        sec({ title: "Cover: Closed and open", tab: "Canvas" }, ["coverBottom"],
-          num("coverBottom", "Bottom padding", 0, 400, 1, "px")),
         sec({ title: "Card and page", tab: "Canvas" }, ["pageBg", "ratio", "showCard", "showNeighbours", "stateFrames"],
           color("pageBg", "Page"), num("ratio", "Card height", 0.6, 1.6, 0.01, "×"),
           toggle("showCard", "Card background"), toggle("showNeighbours", "Cards beside it"), toggle("stateFrames", "Every state below")),

@@ -7,23 +7,6 @@ Newest first. Started at #33; earlier work is in `git log` only.
 
 ---
 
-## 2026-11-29 — (`feat/studio-cover-padding`) · Studio: a bottom padding for the "Closed and open" cover
-
-**Why:** CC, exporting Dribbble covers: "can we adjust the bottom padding? just for these two
-frames, not affecting the other part or the live site" (the "Closed and open" cover).
-
-**What:** a composed frame can take `bottom` (`proto.js`): every item then stands on one line that
-far above the frame's bottom, instead of each being centred on the middle line. The "Closed and
-open" cover uses it from `coverBottom` (160 px; studio only, in `DRAWER_DEFAULTS`), so the shut and
-the open drawer share a bottom line as on the site. Panel: Canvas, **Cover: Closed and open**,
-Bottom padding. No other frame and nothing on the site changes.
-
-Also exported for CC (not in the repo): the cover at 2400 × 1800. The studio re-fits its canvas
-after a manual zoom, and `drive.mjs` clips at dpr 2 came out zoomed, so the export moves the frame's
-stage out of the canvas into a fixed layer at `scale(2)` and captures at dpr 1 in a 2400 × 1800 window.
-
----
-
 ## 2026-11-29 — (`docs/tidy-skills-folder`) · Skills and docs tidied after the Case studies folder and drawer
 
 **Why:** CC: "let's tidy up our skills after we've done the folder animation part".
