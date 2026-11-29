@@ -7,6 +7,24 @@ Newest first. Started at #33; earlier work is in `git log` only.
 
 ---
 
+## 2026-11-29 — (`feat/drawer-coming-soon`) · A "Coming soon" stamp on every case study paper
+
+**Why:** CC: "display a simple label on each case study paper, let's put a 'coming soon' label
+'stamp' on each paper" (the case studies aren't written yet; the papers are placeholders).
+
+**What:** a rubber stamp centred on each paper's picture area (`.dr-stamp` in
+`designbycc-landing/case-drawer.js`): "COMING SOON" in Geist Mono capitals, a double rule (border
+plus an inset outline, so the paper shows between the lines), tilted -8°, in the site's orange
+`#f76d18`, inked unevenly (a fractal-noise SVG mask, `--stamp-ink`). Sized in card units, so it
+scales with the card. Dials in the studio, Design, **Stamp**: Show, Colour, Size, Tilt, Ink
+(`stamp*` in `DRAWER_DEFAULTS`; the words are `stampText`). It sits with the picture, so it shows
+when a paper comes to the front; a lifted paper's picture is still behind the drawer front.
+
+**Checked:** desktop (file 2 brought to the front) and iPhone (tap, tap, tap): the stamp centred
+on the picture, readable; studio Drawer and Folder tabs load.
+
+---
+
 ## 2026-11-29 — (`feat/studio-cards-panel`) · Studio: the Cards panel, laid out like a design tool's inspector
 
 **Why:** CC, on the Style tab's Cards panel: "revise these controls, sub sections to make them

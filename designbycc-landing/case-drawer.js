@@ -93,6 +93,9 @@ export const DRAWER_DEFAULTS = {
   // (CC: "the entire container drawer does not need to shift downwards"; it used to sink to make room)
   // the presented width (% of the card) and where its centre rests (% of the card's height)
   // (lower, covering more of the drawer front: CC, "way at the top part"; was 50)
+  // a rubber stamp on every paper (CC, 2026-11-29: "a 'coming soon' label 'stamp' on each paper"): the site's
+  // orange, tilted, a double line, inked unevenly
+  stamp: true, stampText: "Coming soon", stampColor: "#f76d18", stampAngle: -8, stampSize: 1, stampInk: 0.85,
   chooseW: 82, chooseY: 70.5,   // (66 before the drawer sat on the line: lower now, so it still covers the title)
   // timing: out of the drawer, then to the front; putting it back
   // (faster: CC; were 0.3, 0.55, 0.45)
@@ -163,6 +166,12 @@ export const DRAWER_CSS = `
 /* Big numeral: a large, light Switzer number filling the tab */
 .dr-tab-big { justify-content:flex-start; padding-left:var(--n-pad); font-family:"Switzer", sans-serif; font-weight:var(--n-weight); font-size:calc(var(--n-size) * 1.35); letter-spacing:calc(var(--n-track) - .02em); line-height:1; }
 .dr-face { position:absolute; left:0; right:0; }
+.dr-card { --stamp-ink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 0 0 0 1.85'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* the "coming soon" stamp: a double rule round mono capitals, inked unevenly (a speckled noise mask) */
+.dr-stamp { position:relative; font-family:"Geist Mono", ui-monospace, monospace; font-weight:700; text-transform:uppercase; white-space:nowrap;
+  font-size:calc(var(--k) * 3.1); letter-spacing:.14em; line-height:1; padding:calc(var(--k) * 1.5) calc(var(--k) * 2.2) calc(var(--k) * 1.5) calc(var(--k) * 2.6);
+  border:calc(var(--k) * .55) solid currentColor; border-radius:calc(var(--k) * .9); outline:calc(var(--k) * .3) solid currentColor; outline-offset:calc(var(--k) * -1.35);
+  -webkit-mask-image:var(--stamp-ink); mask-image:var(--stamp-ink); -webkit-mask-size:calc(var(--k) * 26); mask-size:calc(var(--k) * 26); }
 .dr-wash { position:absolute; inset:0; opacity:0; pointer-events:none; }
 .dr-front { display:flex; flex-direction:column; justify-content:space-between; box-sizing:border-box; }
 .dr-label { font-family:"Geist Mono", ui-monospace, monospace; letter-spacing:.08em; text-transform:uppercase; }
@@ -366,7 +375,9 @@ export function createDrawerCard(S, width, { touch = false } = {}) {
     const face = h("div", { class: "dr-face", style: `top:${TH + px(2.5)}px;bottom:${px(3)}px;padding:0 ${px(3)}px;color:${text};opacity:0;display:flex;flex-direction:column` },
       // the title sits on the right: the tabs of the files in front are to the left or the middle
       h("div", { style: `font-size:${px(3.6)}px;font-weight:500;letter-spacing:-.01em;text-align:right` }, `Case study ${c}`),
-      h("div", { style: `margin-top:${px(2)}px;flex:1;border-radius:${px(0.8)}px;background:${text};opacity:.08` }));
+      h("div", { style: `position:relative;margin-top:${px(2)}px;flex:1;display:grid;place-items:center` },
+        h("div", { style: `position:absolute;inset:0;border-radius:${px(0.8)}px;background:${text};opacity:.08` }),
+        S.stamp ? h("div", { class: "dr-stamp", style: `--k:${px(S.stampSize)}px;color:${S.stampColor};opacity:${S.stampInk};transform:rotate(${S.stampAngle}deg)` }, S.stampText) : null));
     const wash = h("div", { class: "dr-wash", style: `background:${S.washColor};clip-path:path('${p.getAttribute("d").replace(/\s+/g, " ")}')` });
     const inner = h("div", { style: `position:relative;width:${DW}px;height:${TH + DH}px` }, s, label, face, wash);
     const el = h("div", { class: "dr-div", style: `left:${px(S.inset)}px;width:${DW}px;height:${TH + DH}px` }, inner);
