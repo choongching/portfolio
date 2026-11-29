@@ -8,7 +8,7 @@
    gradients (CC: "move away from the polished 3D look"); the site's own simple palette.
    Real 3D (preserve-3d) for the drawer box; one number t (0 closed, 1 open) drives the slide, the
    spacing and the perspective together, so the move reads as one gesture. Sizes in u = 1% of the
-   card's width. The card is designbycc-landing/case-drawer.js (on the site since 2026-11-28); this file is the tab. */
+   card's width. The card is designbycc-landing/case-drawer.js (on the site since 2026-11-29, #121); this file is the tab. */
 import { createProtoTab } from "./proto.js";
 import { DRAWER_DEFAULTS, DRAWER_CSS, createDrawerCard } from "../../designbycc-landing/case-drawer.js";
 
@@ -32,7 +32,7 @@ export function createDrawer({ canvas, onZoom }) {
   return createProtoTab({
     canvas, onZoom, id: "drawer", css: DRAWER_CSS,
     title: "Case studies drawer",
-    about: "A second idea for the Case studies card: flat when closed, a click slides the drawer towards you into a direct perspective. Not on the site; the folder stays there until you choose. Settings stay in this browser. Placeholder names.",
+    about: "The Case studies card on the site. Save changes the live card. Placeholder names.",
     hint: "Click a drawer to open it · hover a file · click the drawer or outside to close · drag to move, ⌘ + scroll to zoom",
     defaults: DRAWER_DEFAULTS, storeKey: "studio-drawer-1", saveTab: "drawer",
     // CC: "design all 3 in the canvas for me to see them side by side"

@@ -112,8 +112,9 @@ Any "no" is a direction defect, not a craft preference — fix it before polishi
 ## designby.cc: CC's motion taste (from shipped rounds)
 
 Project-specific direction, learned from CC's feedback; it overrides the generic presets above for
-this site. Sources: the preloader (#101, `research/2026-11-25-preloader-decisions.md`) and the
-opening (#94, its header comment in `opening.js`).
+this site. Sources: the preloader (#101, `research/2026-11-25-preloader-decisions.md`), the
+opening (#94, its header comment in `opening.js`), the Case studies folder (#115) and the drawer
+that replaced it (#121-#123).
 
 - **Calm before lively.** First drafts ran too fast every time ("way too fast! slow down"). Start
   slower than feels necessary; let CC speed it up.
@@ -128,6 +129,18 @@ opening (#94, its header comment in `opening.js`).
   no visible step.
 - **The opening's language:** three eases (enter expo.out, accelerate power2.in, spring elastic)
   and a 120 bpm grid for cuts; holds in 0.25 s steps stay on the beat.
+- **Objects you click are different** (the Case studies folder, #115, `case-studies-folder`): a click
+  gets an immediate, snappy answer (0.3 s, back.out(2)); playful but physical (tilt under the
+  pointer, press and spring back, a lifted paper following the mouse in 3D); realistic depth (soft
+  + contact shadow, frosted glass: static material blur is fine, motion blur still isn't). Focus
+  one item by washing the others lighter and dropping them, never by fading or re-stacking.
+- **Then matte and stiff** (the Case studies drawer, #121): CC moved away from "the polished 3D
+  look" (glass, gloss, gradients) to flat matte surfaces with a faint real paper texture; clicked
+  motion **fast and stiff** (0.4 s `power4.out`), a knock at the stop that is barely there.
+- **Only the chosen thing moves.** When a file comes out of the drawer, the drawer stays put (CC
+  rejected it sinking to make room). Make room with the moving object's path, not by moving others.
+- **Sit with the neighbours.** An object in a row of cards rests on their line; it grows upward
+  into free space when it opens, rather than hanging above the line to leave room to drop.
 - **CC tunes, Claude builds the dials.** For anything CC will judge by eye (size, position,
   timing), give them a live control on the real page (the `?tune` tuner, the motion editor)
   instead of iterating numbers in chat.

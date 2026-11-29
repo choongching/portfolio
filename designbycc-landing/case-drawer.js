@@ -1,4 +1,4 @@
-/* The "Case studies" drawer card (CC, 2026-11-27/28; on the site since 2026-11-28, replacing the blue folder).
+/* The "Case studies" drawer card (CC, 2026-11-27 to 29; on the site since 2026-11-29, #121, replacing the blue folder).
    Designed in the motion studio's Drawer tab (docs/studio/drawer.js, which imports this file); the site uses
    DRAWER_DEFAULTS as they are (the studio's Save rewrites them in place) and mounts one card on every
    `.js-a-drawer` (both slider trees).

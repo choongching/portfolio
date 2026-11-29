@@ -7,6 +7,53 @@ Newest first. Started at #33; earlier work is in `git log` only.
 
 ---
 
+## 2026-11-29 — (`docs/tidy-skills-folder`) · Skills and docs tidied after the Case studies folder and drawer
+
+**Why:** CC: "let's tidy up our skills after we've done the folder animation part".
+
+**What:**
+- New `case-studies-folder` skill: the card's files, how it works (layers, units, states, input,
+  reduced motion), CC's decisions and what was rejected, recipes (name the case studies, open a
+  case study page, move or hide it), checks and the gotchas met (the #117 slider jump, GSAP
+  overwrite traps, the shadowed helper).
+- `motion-studio`: the description and a **Tabs** section now cover all four tabs (Style, Motion,
+  Page, Folder); the Folder notes point to the new skill; the files table lists the tab modules.
+- `slider-page-transitions`: the folder as the pattern for a card you interact with inside the
+  slider, and Pipeline as the worked example of a parked card.
+- `motion-art-direction`: CC's taste for clicked objects (snappy, playful, realistic depth, wash
+  not fade) next to the ambient rules (slow, low bounce).
+- The studio spike notes record which known gaps #113 fixed.
+- (2026-11-28, CC: "save and update skills and memory") `case-studies-folder` also covers the
+  Drawer prototype: files, how it works, CC's decisions in order, the gotchas (the swallowed
+  defaults and their audit command, the once-per-update reset, the cover tab traps) and a saved
+  tab-reach check (`drawer-reach.json`); `motion-studio` lists the Drawer tab and ⌘\\.
+- (2026-11-28, CC: "update skills") The Drawer section brought up to date: two looks (the Cabinet
+  dropped), seven front layouts, the click-a-file sequence (only the paper moves), the shader paper
+  texture, CC's tuned defaults, the new gotchas (the chosen file's leftover fades, gradient lines on
+  a zoomed canvas, state jumps naming `chosen`), and **how CC hands over changes**: the panel's Save
+  (⌘S) writes the defaults, so check `git diff` first. `motion-studio` documents the SaaS-style
+  inspector (search, Design / Motion / Canvas, collapsible sections, switches, segmented choices,
+  the pinned Save bar) and its helpers, and `/__studio/save-defaults`.
+- (2026-11-28, CC: "update skills", again) `case-studies-folder`: the canvas top to bottom (live
+  frames, every state as a static frame, the Dribbble cover row), the auto layout that centres the
+  covers on what's drawn, and the shut-to-in-front jump that left files 2 and 3 behind the front.
+  `motion-studio`: `gallery` and composed frames in `proto.js`.
+- (2026-11-29, CC: "update skills, tidy up docs", after #120 to #123 went live) `case-studies-folder`
+  rewritten around the **live drawer**: its files (`case-drawer.js`, `paper.js`, the slide, the
+  box's `overflow: visible`, `site.js` import order), sitting on the line (`anchor`, `yAt`),
+  `siteW`, the stamp, touch and reduced motion, the studio tab, CC's decisions in order, recipes
+  (names and covers, a paper opening a page, a hand edit with `MIGRATE`), site checks (on the line,
+  not cropped, re-measure tabs after a lift) and the new gotchas (floating, mid-flight crop, stuck
+  hover); the blue folder is now a short history section. `motion-studio`: the Drawer tab saves the
+  live card, the Folder tab is reference only, and the Cards panel's design-tool rows (`pair`,
+  `stroke`, `field()`, `fold`, `keysOf()`). `slider-page-transitions`: the drawer in the card table
+  and the interactive-card pattern (import order for a module that sets `--item-width`).
+  `motion-art-direction`: matte and stiff, only the chosen thing moves, sit with the neighbours.
+  Docs: the Drawer and Folder tabs' one-line descriptions (the Drawer one still said "Not on the
+  site"), and the headers of `case-drawer.js`, `case-folder.js` and `folder.js`.
+
+---
+
 ## 2026-11-29 — (`feat/drawer-coming-soon`) · A "Coming soon" stamp on every case study paper
 
 **Why:** CC: "display a simple label on each case study paper, let's put a 'coming soon' label

@@ -43,7 +43,7 @@ for the slider rules that page work keeps tripping over. Exact timings and easin
 | Pages | `<section class="page-layer" …>` blocks near the end of `designbycc-landing/index.html`; their addresses in `PAGES` in `vite.site.config.ts` |
 | Worked example of a card + own page | the PENANG clock card + `page-layer--penang` (#57, #60) |
 
-## Current state (2026-11-26; re-check with the listing command below)
+## Current state (2026-11-29; re-check with the listing command below)
 
 Desktop order (mobile is the same minus the spacer).
 
@@ -52,7 +52,7 @@ Desktop order (mobile is the same minus the spacer).
 | 1 | Intro: "Hello!" + sentence (`.c-intro`), left-aligned on desktop and phones (#71) | ✅ | **About page** (`page-layer--about`, CC's own copy, minimal) |
 | 2 | Trustana montage video, bare (`--bare`) | ✅ | inert |
 | (3) | ~~Pipeline bottleneck~~ **hidden** (2026-11-26, #116): parked in `<template class="js-hidden-cards">` after each slider container; was (`pipeline-bottleneck.js`) | ✅ | inert |
-| 4 | Case studies folder (`case-folder.js`, #115): a click opens it, papers float up; placeholder papers (CC to name them) | ✅ | inert (opens/closes the folder; a paper click does nothing yet) |
+| 4 | Case studies drawer (`case-drawer.js`, #121, replaced the blue folder of #115): sits on the bottom line, a click slides it open, hover lifts a file, a click brings it to the front with a "Coming soon" stamp; placeholders until CC names them. Desktop width from `siteW` (736) | ✅ | inert (opens/closes the drawer; a click on the paper in front does nothing yet) |
 | 5 | LinkedIn spiral (`linkedin-spiral.js`): resume keywords on a spiral; hover streams them into the centre, mouse out halts | ✅ | linkedin.com, new tab |
 | 6 | Graas × Trustana news (black card) | ✅ | graas.ai, new tab |
 | 7 | PENANG clock (as on main; resizing/centring it was tried and reverted 2026-10-12): hands spin on click | ✅ | **Penang page** (`page-layer--penang`) |
@@ -106,6 +106,12 @@ List it yourself: `python3 .claude/skills/slider-page-transitions/list-cards.py 
   look alike" and too broad; a hint fixed beside the logo was wrong too. Wanted: **subtle hint
   text, at the cursor, only over the logo.** The touch hint is absolutely positioned so it never
   changes the logo's width (the intro scales the logo by `offsetWidth`).
+- **A card you interact with inside the slider (Case studies drawer, #121; the folder before it,
+  #115):** `case-drawer.js`, the `case-studies-folder` skill. Its media box takes pointer events and
+  is `overflow: visible` (`.c-slider-folder__box`: a file rising out passes the box's top; the card
+  clips itself), it ignores a click after a drag (> 6 px), and it's focusable, which is why the
+  engine's `focusin` reveal is keyboard-only (#117). A card whose module sets its own
+  `--item-width` must be imported before `main.js` (`site.js` order), or the slider measures the old width.
 - **A text page (About, 2026-10-11):** `page-layer--about`: a greeting and intro, then
   labelled sections in one layout (`.c-about__section`: mono label left, text right, stacked on
   phones), styled in `about.css` (every rule scoped under `.page-layer--about`). No page script:
@@ -194,6 +200,9 @@ Safe ways to hide a card:
 - Or teach the engine to skip non-slides (use the previous `.js-c-slider__slide`, not
   `previousElementSibling`). That's an engine change, so verify the whole slider.
 - Removing outright (#52) is also safe, but loses the code.
+
+Worked example: the Pipeline card, parked since 2026-11-26 (#116); `list-cards.py` lists parked
+cards apart, as hidden.
 
 A parked card's page layer can stay in place: an unbound layer is harmless, and it's ready when
 the card comes back.

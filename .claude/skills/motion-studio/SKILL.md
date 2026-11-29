@@ -1,6 +1,6 @@
 ---
 name: motion-studio
-description: CC's motion studio (pnpm studio, localhost:8080/__studio/): a design canvas with the real site in a desktop and a phone frame, to watch and tweak the home intro (logo flies home, menu, cards come in, intro lines) and the look (the intro card's text size, line spacing, padding and width, and its round arrow; header logo size; card corners, colours, border, shadow and spacing; page colour). Use when CC wants to change the intro's timing or easing, the card style, or to extend or fix the studio.
+description: CC's motion studio (pnpm studio, localhost:8080/__studio/): a design canvas with the real site in a desktop and a phone frame, to watch and tweak the home intro (logo flies home, menu, cards come in, intro lines) and the look (the intro card's text size, line spacing, padding and width, and its round arrow; header logo size; card corners, colours, border, shadow and spacing; page colour), plus a Page tab (every object on the phone page), a Drawer tab (the live Case studies drawer: its dials save straight into the site card) and a Folder tab (the old blue folder, studio only). Use when CC wants to change the intro's timing or easing, the card style, or to extend or fix the studio.
 ---
 
 # Motion studio
@@ -17,16 +17,25 @@ is already running, just open that address). Decisions and options looked at:
 | `designbycc-landing/site-look.js` | `lookVars()` / `lookCss()`: the look as CSS variables. Shared by the studio, the save and `main.js`. |
 | `designbycc-landing/site-design.css` | Generated from the look by Save, loaded after `styles.css`. Don't edit by hand. |
 | `docs/studio/index.html`, `studio.js` | The studio. |
+| `docs/studio/page.js`, `tweaks.mjs` | The Page tab and its per-object tweaks. |
+| `docs/studio/drawer.js`, `proto.js` | The Drawer tab (the card itself is `designbycc-landing/case-drawer.js`, its paper shader `designbycc-landing/paper.js`) and the shared canvas/states/inspector shell both card tabs use (`case-studies-folder` skill). |
+| `docs/studio/folder.js` | The Folder tab: the old blue folder (`designbycc-landing/case-folder.js`), no longer on the site. |
+| `docs/studio/write-defaults.mjs` | The Drawer and Folder panels' Save: the changed values into `DRAWER_DEFAULTS` (`case-drawer.js`: **the live card**, so its own PR) / `FOLDER_DEFAULTS`, in place. |
 | `docs/studio/write-site-design.mjs` | Save: checks the shape, writes the two files and the page colour on `index.html`'s `<body>`. |
-| `vite.site.config.ts` → `motionStudio()` | The dev-only route: `/__studio/`, `/__studio/design`, `/__studio/save`. |
+| `vite.site.config.ts` → `motionStudio()` | The dev-only route: `/__studio/`, `/__studio/design`, `/__studio/save`, `/__studio/save-defaults`. |
 
-## Modes
+## Tabs
 
-**Style** (default; layers with `look: true`) and **Motion** (the sequence), like Canva's Design
-and Animate. Style loads the frames without the opening and hides the timeline. A canvas click
-picks from `PICKS[ui.mode]`; in Style a click on any card opens **Cards** (a double-click on the
-intro card opens its text). **H** hides the selection outlines. CC found the first layout, with
-one mixed list and a long floating toolbar, hard to use ("where are they?"): keep it simple.
+- **Style** (default; layers with `look: true`) and **Motion** (the sequence), like Canva's Design
+  and Animate. Style loads the frames without the opening and hides the timeline. A canvas click
+  picks from `PICKS[ui.mode]`; in Style a click on any card opens **Cards** (a double-click on the
+  intro card opens its text). **H** hides the selection outlines. CC found the first layout, with
+  one mixed list and a long floating toolbar, hard to use ("where are they?"): keep it simple.
+- **Page:** the phone page laid flat, Figma-lite (below).
+- **Drawer:** the live Case studies drawer on its own canvas: two looks (Index, the one on the site; Tab) in Dribbble 4:3 frames, every state and eight cover ideas below. The `case-studies-folder` skill.
+- **Folder:** the old blue folder (same skill), kept for reference.
+  Tabs with their own canvas (`page`, `folder`, `drawer`) hide the frames, the timeline and Save.
+  **⌘\\** (or "Hide panels") hides both side panels, for screen recording.
 
 ## Page tab (phones)
 
@@ -46,30 +55,54 @@ and sets `window.__studio.flat`; the studio then sizes the iframe to the page's 
 - A tweak on the intro text overrides the Style tab's "Intro card text" values on phones. Prefer the
   Style values for anything that has one.
 
-## Folder tab (case studies prototype)
+## The Folder and Drawer inspector (`proto.js`)
 
-`docs/studio/folder.js`, its own canvas (no iframe), for the "Case studies" card that is **on the site**
-(4th card, #115). The card itself is `designbycc-landing/case-folder.js` (`createFolderCard`,
-`FOLDER_DEFAULTS`, `FOLDER_CSS`), shared by the studio and the site, which mounts it on every
-`.js-a-folder` (both trees). The dials only preview, in that browser (`localStorage["studio-folder-5"]`);
-to change the site, put the values into `FOLDER_DEFAULTS`. Placeholder copy ("Case study 1", "01")
-until CC names the case studies. On the site: mouse = hover + click (`(hover: hover) and (pointer:
-fine)`), otherwise taps; reduced motion opens without travel, bob or tilt; a drag of more than 6 px
-isn't a click; leaving the screen shuts it.
+A SaaS-style inspector (CC, 2026-11-28: "clean up, tidy up, using SaaS UI and UX patterns", then
+"standard B2B SaaS dev tools patterns" for the actions). Styles are scoped under `.pi`, so the
+Style and Page tabs keep their own look.
 
-- **Build:** a back panel with a tab (SVG), the papers, a frosted glass front (`backdrop-filter`),
-  two ground shadows (soft + contact). No `preserve-3d`: every layer gets its own `perspective()`
-  towards one vanishing point, so DOM order stacks them and the glass can blur what's behind it.
-  Sizes are in u = 1% of the card width, so the desktop (589) and phone (350) cards share dials.
-- **Flow (CC's rounds):** closed, the papers' top edges peek. A **click** opens it (not hover: CC
-  changed it): the front snaps forward (back.out), the whole folder comes a little closer, the
-  papers float up and bob. Hovering a paper lifts it (with a tip and a 3D follow of the mouse);
-  the others drop a little and get a light wash (not transparency: CC rejected the fade and
-  re-ordering). A click on the folder or outside closes it. Hover lifts the closed folder a
-  little, tilts it in perspective, and the shadows slide away from the pointer; a press sinks it.
-- Gotchas met: stagger + `overwrite: "auto"` let a delayed tween land late (use `true`); a fade on
-  the paper that also bobs needs `"auto"`, not `true`; papers must be tall enough that their
-  bottoms stay behind the glass when they float.
+- **Top, sticky:** Search controls (matches row labels and section titles across every tab; Esc
+  clears) and **Design / Motion / Canvas** tabs. Play is in the studio's top bar (Space); speed and
+  "Fit to 800 × 600" (recording size) sit under Canvas, **Preview** (CC: "not the main thing").
+- **Sections** collapse; open state is remembered (`<storeKey>:ui`); the first section of each tab
+  starts open. A blue count shows how many of its values differ from the defaults, and Reset shows
+  only then.
+- **Rows:** label left (a dot marks a changed value; double-click a slider's label for its
+  default). Helpers in a tab's `sections(ctx)`: `sec({ title, tab, id }, keys, ...rows)`, `num`,
+  `color`, `ease`, `toggle` (a switch), `choice(k, label, opts, pick?)` (a segmented control for up
+  to 4 options, a menu for more), `swatches(items, apply, isOn, label)` (small round presets; a
+  three-colour set shows as stripes), `sub(title)` (a small heading in a long section), `redraw()`
+  (rebuild the panel, for sections that depend on a value, like the chosen look's colours).
+- **Bottom, pinned: the Save bar.** "N unsaved" (hover: which keys) with **Discard** and **Save
+  ⌘S**, shown only when something changed; otherwise "All changes saved". Save posts the changed
+  keys (not `speed`) to `/__studio/save-defaults`; `write-defaults.mjs` replaces each `key: value`
+  once inside the `*_DEFAULTS` literal (outside comments), refuses a different type, and the page
+  reloads. The studio's own ⌘S (site design) is off in these tabs. Pass `saveTab: "drawer"` or
+  `"folder"` to `createProtoTab`.
+- **Static frames below the live ones** (`gallery(S)` → rows `{ title, frames }`): each frame is a
+  card held in `state` (`pointer-events: none`), or with `compose: [{ w, over, state }]` several
+  cards in one box, laid out like Figma's auto layout on what `contentOf(el)` returns (options
+  `fill`, `fillW`, `gap`, `dy`, `place`). The Drawer uses it for every state and the Dribbble
+  cover ideas (`case-studies-folder` skill). Fit still frames only the live row.
+
+## The Style tab's Cards panel (design-tool rows)
+
+CC, 2026-11-29: "make them clearer … keep copy labels simple … SaaS UX UI patterns". The Cards
+layer reads like a design tool's inspector: **Shape & spacing** (Corners, Gap), **Fill** (Light
+card, Dark card "Also text"), **Outline** (colour and width on one row), **Shadow** (preset tiles
+that show their shadow; the fine controls fold under **Adjust**, which opens by itself when no
+preset matches). Row types in `LAYERS` beyond `num` / `color` / `ease` / `bezier`:
+
+- `pair`: `{ type: "pair", label, a, b }`, two compact `field()`s on one row; a field is
+  `{ k, dev: "desktop" | "phone" }` (a device icon) or `{ k, pre: "X", title: "Across" }` (a letter
+  with a tooltip), plus `min`, `max`, `step`, `unit`, and `scale` (100 shows 0–1 as a %). Drag the
+  prefix to scrub; arrow keys step, Shift ×10.
+- `stroke`: `{ type: "stroke", label, color: key, width: field }`, a swatch and a field.
+- `color` takes `hint` (a small line under the label). A section takes `fold: "Adjust"` (its rows
+  under a disclosure, after its `presets`).
+- `keysOf(r)` lists the keys a row edits; section Reset, the changed counts and the bold labels
+  use it, so a two-key row counts both. The other Style and Motion layers still use plain rows;
+  give them the same treatment when CC asks (Intro card text has 15 rows in a flat list).
 
 ## How it reaches the site
 

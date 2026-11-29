@@ -1,4 +1,5 @@
-/* The studio's Folder tab: the "Case studies" card (designbycc-landing/case-folder.js, also on the site)
+/* The studio's Folder tab: the old "Case studies" card (designbycc-landing/case-folder.js; on the site
+   from #115 until the drawer replaced it, #121, 2026-11-29; kept for reference)
    on its own canvas, with dials to preview changes; CC's chosen values are FOLDER_DEFAULTS there.
    A folder with paper case study sheets inside and a frosted glass front. CC's flow (2026-11-26):
    closed neatly at rest; a click opens it and the papers float up into the air, peeking out (not
@@ -22,7 +23,7 @@ export function createFolder({ canvas, onZoom }) {
   return createProtoTab({
     canvas, onZoom, id: "folder", css: FOLDER_CSS,
     title: "Case studies folder",
-    about: "The Case studies card on the site. The dials preview changes here only (in this browser); the site uses the saved defaults. The case study names are placeholders.",
+    about: "The old Case studies card, before the drawer. No longer on the site.",
     hint: "Click the folder to open it · hover a paper · click the folder or outside to close · the phone card is to the right: drag or scroll to it · ⌘ + scroll to zoom",
     defaults: FOLDER_DEFAULTS, initial: before, storeKey: "studio-folder-5", saveTab: "folder",
     createCard: createFolderCard,
