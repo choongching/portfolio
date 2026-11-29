@@ -7,6 +7,69 @@ Newest first. Started at #33; earlier work is in `git log` only.
 
 ---
 
+## 2026-11-28 — (`feat/drawer-on-site`) · The Case studies card is now the brown drawer
+
+**Why:** CC: "let's apply the brown folder version to the live site … make sure all the new
+animated motion values are in, the look and feel, the micro interactions".
+
+**What:**
+- The drawer card moved out of the studio into the site: `designbycc-landing/case-drawer.js`
+  (`DRAWER_DEFAULTS`, `DRAWER_CSS`, `createDrawerCard`, the site mount) and
+  `designbycc-landing/paper.js` (the shader paper texture). The studio's Drawer tab imports them,
+  so the site and the studio draw the same card from the same values, CC's tuned ones included
+  (dark kraft `#8f7256` front with the paper texture, Editorial front, "( 01 )" tabs, the
+  "Browse case studies" bubble, the hover peek, the open with its knock, the lift, the click that
+  brings a file to the front, and its way back). The site uses the Index look.
+- The slide, both trees: `.js-a-folder` → `.js-a-drawer`, the box 106% → 114% tall (the drawer's
+  ratio, 1.14). `site.js` loads the drawer instead of the folder. `case-folder.js` stays for the
+  studio's Folder tab; the site no longer loads it.
+- The panel's **Save** on the Drawer tab now writes `designbycc-landing/case-drawer.js`: it changes
+  the live card, so a Drawer save ships as its own PR (as a Folder save always did).
+- On the site: mouse vs touch as in the studio (touch: tap opens, tap lifts, a second tap brings
+  the file out); scrolled out of sight, it shuts quietly; rebuilt only when the box's width changes.
+  Reduced motion: everything 40 times faster (at once), no knock, swing, bob or lean.
+- Fixed on the way (studio too): leaving the drawer while a file was out was ignored, so after
+  putting the file back and closing, the drawer came back hovered, with its bubble, the mouse
+  elsewhere. Now the leave is noted, and a click outside also clears hover.
+
+**Checked:** headless on the dev site, real mouse: hover (bubble, peek), click opens and lands on
+the cards' baseline, hover file 2 lifts it (60 fps), click brings it to the front, a click outside
+puts it back, another closes, clean. iPhone: tap, tap, tap, outside taps. Reduced motion: open
+within 0.12 s. `check-slider.mjs` against `main`: no overlaps; only the Case studies card itself
+"moved" (same x and width, taller), every other card in place; `--mobile` PASS; `check-close.mjs`
+desktop and mobile PASS. Build: no studio code in the bundle; the bundle grows 62.8 → 71.1 KB
+gzipped (the drawer and its shader replace the folder). Studio: Drawer (26 frames) and Folder tabs
+load; Save writes the new file.
+
+**Then (2026-11-29), sitting on the line:** CC: the drawer "looks like it's floating way above the
+rest", but it mustn't be cropped and the opening must stay nice. Shut, its front sat 21% of the
+card's width above the slider's bottom line: room it needed to come forward and drop onto the line
+as it opened. Now its bottom edge stays on the line in every state (`anchor`, on by default; panel:
+Drawer, **Keep the bottom on the line**; `baseY` 21 → 0): as it comes towards you, `yAt(t)` lifts
+it by exactly what the perspective would have pushed the bottom down, `-(bottom - vp) · z / P`, so
+it grows upward instead (the whole thing about 120 px lower than before, with more room above). The
+file brought to the front rests a little lower to keep covering the front's title (`chooseY`
+66 → 70.5). `MIGRATE` 2026-11-29b. Measured on the site: shut, hovered, open, every lift and "in
+front": the front's bottom at the cards' line (850 = 850; phone 596 = 596), everything inside the
+card box; 60 fps; `check-slider.mjs` unchanged (only this card differs), `--mobile` PASS.
+
+**Then, bigger, with a dial (CC: "make the folder size 25x larger on the desktop slider", read as
+25%; then "or, enable a control in the side panel for me to adjust"):** `DRAWER_DEFAULTS.siteW`
+(736, was 589 like the other cards), in the panel as Design, **On the site**, **Desktop size**
+(480 to 880 px). `case-drawer.js` sets the desktop slide's `--item-width` from it before `main.js`
+builds the slider (`site.js` imports it first); phones keep their column width. Save writes it like
+any dial (tested: saved 650, the card measured 478 px wide on screen instead of 539, restored).
+`check-slider.mjs` PASS (the cards after it move along, no overlaps).
+
+**And a paper cropped mid-flight (CC: "the floating upwards paper are getting cropped"):** on its
+way to the front a file first rises until its bottom clears the lip, past the card's top edge. The
+card lets go of its own clipping then (`.dr-spill`), but the slide's media box
+(`.c-slider-folder__box`) still had `overflow: hidden`. That box is `overflow: visible` now (the
+card clips itself). Shot at the top of the rise: whole, tab included. Phone tree: nothing else
+clips. Both slider checks PASS.
+
+---
+
 ## Where we are — updated 2026-11-25
 
 **Live:** designby.cc (Cloudflare Pages, auto-deploys on merge to `main`) serves the slider site
