@@ -74,17 +74,20 @@ const LAYERS = [
     about: "The intro card's sentence rises line by line from behind a mask.",
     sections: [{ title: "Both", rows: [sec("duration", "Duration", 0.1, 3, 0.05), sec("stagger", "Stagger", 0, 0.5, 0.01),
       sec("delay", "Delay", 0, 3, 0.05), sec("phoneDelay", "Phone delay", 0, 3, 0.05), { type: "ease", k: "ease", label: "Ease" }] }] },
-  { id: "cardlook", name: "Cards", hint: "Corners, colours, outline, shadow", sel: BOX_CARDS, g: "look", look: true,
-    about: "Corners, colours, outline and shadow for every card. The round clock and the spiral keep their own shape. Changes show at once.",
+  // Laid out like a design tool's inspector (CC, 2026-11-29: "make them clearer … keep copy labels simple … SaaS
+  // UX UI patterns"): shape and spacing, fill, outline, shadow; Desktop and Phone side by side on one row
+  { id: "cardlook", name: "Cards", hint: "Corners, fill, outline, shadow", sel: BOX_CARDS, g: "look", look: true,
+    about: "Every card except the clock and spiral.",
     sections: [
-      { title: "Corners", rows: [{ type: "num", k: "radius", label: "Desktop", min: 0, max: 48, step: 1, unit: "px" }, { type: "num", k: "radiusPhone", label: "Phone", min: 0, max: 40, step: 1, unit: "px" }] },
-      { title: "Colours", rows: [{ type: "color", k: "surface", label: "Light cards" }, { type: "color", k: "ink", label: "Dark cards, text" }] },
-      { title: "Outline", rows: [{ type: "num", k: "borderWidth", label: "Width", min: 0, max: 8, step: 0.5, unit: "px" }, { type: "color", k: "borderColor", label: "Colour" }] },
-      { title: "Shadow", presets: SHADOWS, rows: [
-        { type: "num", k: "shadowX", label: "X", min: -40, max: 40, step: 1, unit: "px" }, { type: "num", k: "shadowY", label: "Y", min: -40, max: 60, step: 1, unit: "px" },
-        { type: "num", k: "shadowBlur", label: "Blur", min: 0, max: 100, step: 1, unit: "px" }, { type: "num", k: "shadowSpread", label: "Spread", min: -30, max: 30, step: 1, unit: "px" },
-        { type: "color", k: "shadowColor", label: "Colour" }, { type: "num", k: "shadowOpacity", label: "Opacity", min: 0, max: 1, step: 0.01, unit: "" }] },
-      { title: "Space between cards", rows: [{ type: "num", k: "cardGap", label: "Desktop", min: 0, max: 160, step: 1, unit: "px" }, { type: "num", k: "cardGapPhone", label: "Phone", min: 0, max: 80, step: 1, unit: "px" }] },
+      { title: "Shape & spacing", rows: [
+        { type: "pair", label: "Corners", a: { k: "radius", dev: "desktop", min: 0, max: 48, step: 1, unit: "px" }, b: { k: "radiusPhone", dev: "phone", min: 0, max: 40, step: 1, unit: "px" } },
+        { type: "pair", label: "Gap", a: { k: "cardGap", dev: "desktop", min: 0, max: 160, step: 1, unit: "px" }, b: { k: "cardGapPhone", dev: "phone", min: 0, max: 80, step: 1, unit: "px" } }] },
+      { title: "Fill", rows: [{ type: "color", k: "surface", label: "Light card" }, { type: "color", k: "ink", label: "Dark card", hint: "Also text" }] },
+      { title: "Outline", rows: [{ type: "stroke", label: "Colour, width", color: "borderColor", width: { k: "borderWidth", pre: "W", title: "Width", min: 0, max: 8, step: 0.5, unit: "px" } }] },
+      { title: "Shadow", presets: SHADOWS, fold: "Adjust", rows: [
+        { type: "pair", label: "Position", a: { k: "shadowX", pre: "X", title: "Across", min: -40, max: 40, step: 1, unit: "px" }, b: { k: "shadowY", pre: "Y", title: "Down", min: -40, max: 60, step: 1, unit: "px" } },
+        { type: "pair", label: "Blur, spread", a: { k: "shadowBlur", pre: "B", title: "Blur", min: 0, max: 100, step: 1, unit: "px" }, b: { k: "shadowSpread", pre: "S", title: "Spread", min: -30, max: 30, step: 1, unit: "px" } },
+        { type: "stroke", label: "Colour", color: "shadowColor", width: { k: "shadowOpacity", pre: "%", title: "Opacity", min: 0, max: 1, step: 0.01, scale: 100, unit: "%" } }] },
     ] },
   { id: "intro", name: "Intro card text", hint: "Size, line spacing, padding", sel: ".c-intro", g: "intro", look: true,
     about: "The intro card's text size, line spacing, padding and width. Changes show at once; the frames then reload to re-wrap the lines. Desktop values are at the design size (the cards scale to the window).",
@@ -399,9 +402,12 @@ function drawLayers() {
       h("span", { class: "dot" }), h("span", { class: "nm" }, l.name, l.hint ? h("small", {}, l.hint) : null), h("span", { class: "meta" }, n ? `${n} changed` : ""));
   }));
 }
+// every value a row edits (a pair or a stroke row edits two)
+const keysOf = (r) => r.type === "pair" ? [r.a.k, r.b.k] : r.type === "stroke" ? [r.color, r.width.k] : [r.k];
+const rowKeys = (s) => s.rows.flatMap(keysOf);
 function changedCount(l) {
   if (!l.sections) return 0;
-  return l.sections.reduce((n, s) => n + s.rows.filter((r) => JSON.stringify(draft[s.g || l.g][r.k]) !== JSON.stringify(saved[s.g || l.g][r.k])).length, 0);
+  return l.sections.reduce((n, s) => n + rowKeys(s).filter((k) => JSON.stringify(draft[s.g || l.g][k]) !== JSON.stringify(saved[s.g || l.g][k])).length, 0);
 }
 function select(id) { if (modeOf(byId[id]) !== ui.mode) { setMode(modeOf(byId[id])); } ui.sel = id; saveUi(); drawLayers(); drawInspector(); drawTimeline(); }
 
@@ -424,18 +430,29 @@ function drawInspector() {
   }
   for (const s of l.sections || []) {
     const g = s.g || l.g;
-    const reset = h("button", { class: "reset", onclick: () => { s.rows.forEach((r) => { draft[g][r.k] = clone(saved[g][r.k]); }); set(g, s.rows[0].k, draft[g][s.rows[0].k], { commit: true }); } }, "Reset");
+    const keys = rowKeys(s);
+    const reset = h("button", { class: "reset", onclick: () => { keys.forEach((k) => { draft[g][k] = clone(saved[g][k]); }); set(g, keys[0], draft[g][keys[0]], { commit: true }); } }, "Reset");
     const head = h("h3", {}, s.title, reset);
     const box = h("div", { class: "sec" }, head);
-    const syncReset = () => { reset.hidden = !s.rows.some((r) => JSON.stringify(draft[g][r.k]) !== JSON.stringify(saved[g][r.k])); };
+    const syncReset = () => { reset.hidden = !keys.some((k) => JSON.stringify(draft[g][k]) !== JSON.stringify(saved[g][k])); };
     syncers.push(syncReset); syncReset();
-    s.rows.forEach((r) => box.append(row(g, r)));
+    // fold: the fine controls under a disclosure (presets first), open by itself when the values match no preset
+    const rowsBox = s.fold ? h("details", { class: "fold" }, h("summary", {}, s.fold)) : box;
+    s.rows.forEach((r) => rowsBox.append(row(g, r)));
+    if (s.fold) box.append(rowsBox);
     if (s.presets) {
       // shadow presets as tiles that show the shadow
-      const css = (v) => (v.shadowOpacity ? `${v.shadowX}px ${v.shadowY}px ${v.shadowBlur}px ${v.shadowSpread}px rgba(0,0,0,${v.shadowOpacity})` : "none");
+      // drawn at half size, a little darker, so the small tiles show the difference
+      const css = (v) => (v.shadowOpacity ? `${v.shadowX / 2}px ${v.shadowY / 2}px ${v.shadowBlur / 2}px ${v.shadowSpread / 2}px rgba(0,0,0,${Math.min(1, v.shadowOpacity * 1.6)})` : "none");
       const tiles = s.presets.map(([name, vals]) => h("button", { class: "tile", onclick: () => { Object.assign(draft[g], vals); set(g, "shadowX", draft[g].shadowX, { commit: true }); } },
         h("span", { class: "sq", style: `box-shadow:${css(vals)}` }), name));
-      const syncTiles = () => tiles.forEach((t, i) => t.setAttribute("aria-pressed", String(Object.entries(s.presets[i][1]).every(([k, x]) => draft[g][k] === x || k === "shadowColor"))));
+      let wasCustom = null;
+      const syncTiles = () => {
+        let any = false;
+        tiles.forEach((t, i) => { const on = Object.entries(s.presets[i][1]).every(([k, x]) => draft[g][k] === x || k === "shadowColor"); any ||= on; t.setAttribute("aria-pressed", String(on)); });
+        if (s.fold && !any && wasCustom !== true) rowsBox.open = true;
+        wasCustom = !any;
+      };
       syncers.push(syncTiles); syncTiles();
       box.insertBefore(h("div", { class: "tiles" }, ...tiles), box.children[1]);
     }
@@ -443,7 +460,56 @@ function drawInspector() {
     el.append(box);
   }
 }
+// a small icon for a Desktop or Phone field
+const DEV_ICON = {
+  desktop: '<svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="2.5" width="11" height="7.5" rx="1"/><path d="M5 12.5h4"/></svg>',
+  phone: '<svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="1.5" width="6" height="11" rx="1.2"/><path d="M6.5 10.5h1"/></svg>',
+};
+// a compact number field, as in design tools: a prefix (a letter or a device icon) you can drag to scrub,
+// the value with its unit; arrow keys step (Shift: ×10). r.scale shows a 0–1 value as a percentage.
+function field(g, r) {
+  const k = r.k, sc = r.scale || 1;
+  const pre = h("span", { class: "pre", title: r.dev ? r.dev[0].toUpperCase() + r.dev.slice(1) : (r.title || "") });
+  if (r.dev) pre.innerHTML = DEV_ICON[r.dev]; else pre.textContent = r.pre || "";
+  const inp = h("input", { class: "fnum", type: "text", inputmode: "decimal" });
+  const el = h("label", { class: "fld" }, pre, inp);
+  const clamp = (v) => Math.min(r.max, Math.max(r.min, v));
+  const show = (v) => fmt(v * sc, r.step * sc >= 1 ? 1 : r.step * sc);
+  const sync = () => { if (document.activeElement !== inp) inp.value = show(get(g, k)) + (r.unit ? ` ${r.unit}` : ""); el.classList.toggle("changed", JSON.stringify(draft[g][k]) !== JSON.stringify(saved[g][k])); };
+  inp.addEventListener("focus", () => { inp.value = show(get(g, k)); inp.select(); });
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") inp.blur();
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); set(g, k, +clamp(get(g, k) + (e.key === "ArrowUp" ? 1 : -1) * r.step * (e.shiftKey ? 10 : 1)).toFixed(4)); inp.value = show(get(g, k)); }
+  });
+  inp.addEventListener("blur", () => { const v = parseFloat(inp.value); if (Number.isFinite(v)) set(g, k, +clamp(v / sc).toFixed(4), { commit: true }); sync(); });
+  // drag the prefix sideways to scrub
+  pre.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); pre.setPointerCapture(e.pointerId);
+    const x0 = e.clientX, v0 = get(g, k);
+    const move = (m) => set(g, k, +clamp(v0 + Math.round((m.clientX - x0) / 2) * r.step * (m.shiftKey ? 10 : 1)).toFixed(4));
+    const up = () => { pre.removeEventListener("pointermove", move); pre.removeEventListener("pointerup", up); commitChange(kindOf(g, k)); };
+    pre.addEventListener("pointermove", move); pre.addEventListener("pointerup", up);
+  });
+  syncers.push(sync); sync();
+  return el;
+}
+function swatch(g, k) {
+  const pick = h("input", { type: "color" }), hex = h("input", { class: "hex", spellcheck: "false" });
+  const sync = () => { pick.value = get(g, k); if (document.activeElement !== hex) hex.value = get(g, k); };
+  pick.addEventListener("input", () => set(g, k, pick.value));
+  pick.addEventListener("change", () => commitChange(kindOf(g, k)));
+  hex.addEventListener("keydown", (e) => { if (e.key === "Enter") hex.blur(); });
+  hex.addEventListener("blur", () => { let v = hex.value.trim(); if (!v.startsWith("#")) v = `#${v}`; if (/^#[0-9a-f]{3}$/i.test(v)) v = "#" + [...v.slice(1)].map((c) => c + c).join(""); if (/^#[0-9a-f]{6}$/i.test(v)) set(g, k, v.toLowerCase(), { commit: true }); sync(); });
+  syncers.push(sync); sync();
+  return h("div", { class: "color" }, pick, hex);
+}
 function row(g, r) {
+  if (r.type === "pair" || r.type === "stroke") {
+    const el = h("div", { class: `row two${r.type === "stroke" ? " stroke" : ""}` }, h("label", {}, r.label), ...(r.type === "pair" ? [field(g, r.a), field(g, r.b)] : [swatch(g, r.color), field(g, r.width)]));
+    const sync = () => el.classList.toggle("changed", keysOf(r).some((k) => JSON.stringify(draft[g][k]) !== JSON.stringify(saved[g][k])));
+    syncers.push(sync); sync();
+    return el;
+  }
   const changed = () => JSON.stringify(draft[g][r.k]) !== JSON.stringify(saved[g][r.k]);
   if (r.type === "num") {
     const range = h("input", { type: "range", min: r.min, max: r.max, step: r.step });
@@ -463,7 +529,7 @@ function row(g, r) {
   }
   if (r.type === "color") {
     const pick = h("input", { type: "color" }), hex = h("input", { class: "hex", spellcheck: "false" });
-    const el = h("div", { class: "row wide" }, h("label", {}, r.label), h("div", { class: "color" }, pick, hex));
+    const el = h("div", { class: "row wide" }, h("label", {}, r.label, r.hint ? h("small", {}, r.hint) : null), h("div", { class: "color" }, pick, hex));
     const sync = () => { pick.value = get(g, r.k); if (document.activeElement !== hex) hex.value = get(g, r.k); el.classList.toggle("changed", changed()); };
     pick.addEventListener("input", () => set(g, r.k, pick.value));
     pick.addEventListener("change", () => commitChange(kindOf(g, r.k)));

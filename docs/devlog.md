@@ -7,6 +7,31 @@ Newest first. Started at #33; earlier work is in `git log` only.
 
 ---
 
+## 2026-11-29 — (`feat/studio-cards-panel`) · Studio: the Cards panel, laid out like a design tool's inspector
+
+**Why:** CC, on the Style tab's Cards panel: "revise these controls, sub sections to make them
+clearer … keep copy labels simple, no need to use long sentences, apply SaaS UX UI patterns".
+
+**What** (`docs/studio/studio.js`, `docs/studio/index.html`; the keys and what they change are the same):
+- One short line under the title ("Every card except the clock and spiral.") instead of three sentences.
+- Sections in a design tool's order, in plain words: **Shape & spacing**, **Fill**, **Outline**, **Shadow**.
+- Desktop and Phone side by side on one row (Corners, Gap), each a compact field with a small
+  device icon. Drag the icon (or the letter) sideways to scrub; arrow keys step, Shift ×10.
+- Fill: "Light card", "Dark card" with "Also text" under it (that colour is the text too; "Dark
+  cards, text" read as two things).
+- Outline: one row, colour and width side by side.
+- Shadow: preset tiles that show their shadow (drawn at half size, a little darker, on a grey tile);
+  the fine controls fold under **Adjust**, which opens by itself when the shadow matches no preset.
+  X and Y on one row, Blur and Spread on one row, colour with opacity as a % (tooltips name the letters).
+- New row types `pair` and `stroke` and a `field()` helper; `keysOf()` so section Reset, the
+  changed counts and the bold changed labels count both values of a row.
+
+**Checked:** headless: the panel at rest and with Soft picked; a scrub (20 px → 10 steps), typing a
+width, Reset puts every value back and the frame's CSS follows each change; every other Style and
+Motion panel still draws its rows; no errors.
+
+---
+
 ## 2026-11-28 — (`feat/drawer-on-site`) · The Case studies card is now the brown drawer
 
 **Why:** CC: "let's apply the brown folder version to the live site … make sure all the new
