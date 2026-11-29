@@ -215,7 +215,9 @@ export function createProtoTab({ canvas, onZoom, id, css, title, about, hint, de
             items.forEach(({ wrap }, i) => {
               const b = boxes[i];
               wrap.style.transformOrigin = "0 0";
-              wrap.style.transform = `translate(${x - b.x * k}px, ${fh / 2 - (b.y + b.h / 2) * k + (spec.dy || 0)}px) scale(${k})`;
+              // spec.bottom: every item stands on one line, that far above the frame's bottom (else each is centred)
+              const ty = spec.bottom != null ? fh - spec.bottom - (b.y + b.h) * k : fh / 2 - (b.y + b.h / 2) * k + (spec.dy || 0);
+              wrap.style.transform = `translate(${x - b.x * k}px, ${ty}px) scale(${k})`;
               x += b.w * k + gap;
             });
             return true;
