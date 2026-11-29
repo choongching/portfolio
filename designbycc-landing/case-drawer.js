@@ -16,7 +16,10 @@ export const DRAWER_DEFAULTS = {
   cardW: 589, ratio: 1.14, phoneW: 350, dribbble: true, pageBg: "#d4d5d9", cardBg: "#ffffff", showCard: false, showNeighbours: false, radius: 2.7,
   // drawer
   // taller, same width (CC, 2026-11-27)
-  drawerW: 76, frontH: 54, baseY: 21, corner: 1.2, depth: 18,
+  drawerW: 76, frontH: 54, baseY: 0, corner: 1.2, depth: 18,
+  // the front's bottom edge stays on the slider's bottom line, shut or open: opening grows it upward (CC,
+  // 2026-11-29: shut, it floated "way above the rest of other items"; it sat baseY 21 up to leave room to drop)
+  anchor: true,
   front: "#141414", inside: "#2a2a2a", ink: "#141414", label: true, handle: false,
   // the closed look (CC asked for three to compare, 2026-11-27): "card" or "tab". The cabinet drawer was
   // dropped from the canvas (CC, 2026-11-28: "we don't need it"); its code stays, unused
@@ -87,7 +90,7 @@ export const DRAWER_DEFAULTS = {
   // (CC: "the entire container drawer does not need to shift downwards"; it used to sink to make room)
   // the presented width (% of the card) and where its centre rests (% of the card's height)
   // (lower, covering more of the drawer front: CC, "way at the top part"; was 50)
-  chooseW: 82, chooseY: 66,
+  chooseW: 82, chooseY: 70.5,   // (66 before the drawer sat on the line: lower now, so it still covers the title)
   // timing: out of the drawer, then to the front; putting it back
   // (faster: CC; were 0.3, 0.55, 0.45)
   chooseUp: 0.22, chooseDur: 0.38, backDur: 0.32, chooseShadow: 1,
@@ -508,11 +511,16 @@ export function createDrawerCard(S, width, { touch = false } = {}) {
   // fwd: 0..1, a chosen file's shadow as it comes to the front
   let chosenC = 0;
   const pose = { t: 0, slit: 0, fb: 0, ftip: 0, fwd: 0 };   // fb, ftip: the front's little nudge and tip at the stop   // slit: 0..1, the hover "opened a crack" peek
+  // the drawer's y at pose t. Anchored: whatever keeps the front's bottom edge where it is on screen as the
+  // drawer comes towards you (z = slideZ·t) under a lens of persp / t aimed at the vanishing point:
+  // a point at height Y and depth z lands at vp + (Y - vp)·P/(P - z), so y = -(bottom - vp)·z / P (the front
+  // itself sits 0.5 px proud of the drawer)
+  const yAt = (t) => S.anchor ? -(FH + px(S.vpUp)) * (px(S.slideZ) * t + 0.5) * t / px(S.persp) : px(S.slideY) * t;
   function place() {
     const t = pose.t;
     // perspective: flat when closed (a very long lens), the direct view when open
     scene.style.perspective = `${px(S.persp) / Math.max(t, 0.002)}px`;
-    gsap.set(drawer, { x: 0, y: px(S.slideY) * t, z: px(S.slideZ) * t });
+    gsap.set(drawer, { x: 0, y: yAt(t), z: px(S.slideZ) * t });
     // and it only shows once the drawer really opens: a shut or hovered drawer has nothing behind its corners
     const boxIn = Math.max(0, Math.min(1, (t - S.nudge) / 0.12));   // (t can pass 1 a hair as it knocks)
     gsap.set(back, { x: R, y: FH - backPH - R * 0.5, z: -D, opacity: boxIn });
@@ -630,7 +638,7 @@ export function createDrawerCard(S, width, { touch = false } = {}) {
   let chooseTl = null, chosenZ0 = 0;
   function chooseGeometry(c) {
     const P = px(S.persp), vpy = top - px(S.vpUp), FHt = TH + DH, margin = px(1.5);
-    const divY = gsap.getProperty(divs[c], "y"), divZ = gsap.getProperty(divs[c], "z"), dz = px(S.slideZ), dy = px(S.slideY);
+    const divY = gsap.getProperty(divs[c], "y"), divZ = gsap.getProperty(divs[c], "z"), dz = px(S.slideZ), dy = yAt(1);
     // the highest edge it must clear, in the drawer's own coordinates: the front (and its cover tab) and every file in front
     let clear = coverSvg ? -px(6) : 0;
     for (let k = 1; k < c; k++) clear = Math.min(clear, gsap.getProperty(divs[k], "y") + (S.reach ? px(S.sink) : 0));

@@ -27,8 +27,8 @@ export function createDrawer({ canvas, onZoom }) {
   // and start the lift from the soft timing (its values were missing before, so it jumped)
   // Once per update (MIGRATE), not on every load: it used to run each time, so CC's own dials for these
   // keys never survived a reload (2026-11-28). Bump MIGRATE whenever a default here changes.
-  const MIGRATE = "2026-11-28i";
-  try { if (localStorage.getItem("studio-drawer-migrated") !== MIGRATE) { const k = "studio-drawer-1", v = JSON.parse(localStorage.getItem(k) || "{}"); ["room", "pullDur", "pullEase", "washColor", "frontH", "divH", "baseY", "ratio", "slideY", "swing1", "swing2", "swing3", "swingX", "follow", "wash", "bob", "bobTime", "slit", "slitStep", "bob", "cabinetF2", "cabinetF3", "cardF2", "cardF3", "cardInside", "tabF2", "tabF3", "tabW", "openDur", "openEase", "closeDur", "closeEase", "hoverDur", "dropEase", "knock", "frontBounce", "cabinetF2", "cabinetF3", "cardF2", "cardF3", "cardInside", "tabF2", "tabF3", "tabH", "tabR", "hairline", "cardInside", "backH", "sideH", "depth", "inset", "earTop", "earFoot", "tabShoulder", "peekO", "lastLift", "frontType", "look", "front", "inside", "pageBg", "handle", "cardFront", "titleSize", "noteSize", "tabStyle", "dotGap", "numAlign", "liftColor", "accent", "chooseY", "chooseUp", "chooseDur", "backDur"].forEach((x) => delete v[x]); localStorage.setItem(k, JSON.stringify(v)); localStorage.setItem("studio-drawer-migrated", MIGRATE); } } catch {}
+  const MIGRATE = "2026-11-29b";
+  try { if (localStorage.getItem("studio-drawer-migrated") !== MIGRATE) { const k = "studio-drawer-1", v = JSON.parse(localStorage.getItem(k) || "{}"); ["anchor", "room", "pullDur", "pullEase", "washColor", "frontH", "divH", "baseY", "ratio", "slideY", "swing1", "swing2", "swing3", "swingX", "follow", "wash", "bob", "bobTime", "slit", "slitStep", "bob", "cabinetF2", "cabinetF3", "cardF2", "cardF3", "cardInside", "tabF2", "tabF3", "tabW", "openDur", "openEase", "closeDur", "closeEase", "hoverDur", "dropEase", "knock", "frontBounce", "cabinetF2", "cabinetF3", "cardF2", "cardF3", "cardInside", "tabF2", "tabF3", "tabH", "tabR", "hairline", "cardInside", "backH", "sideH", "depth", "inset", "earTop", "earFoot", "tabShoulder", "peekO", "lastLift", "frontType", "look", "front", "inside", "pageBg", "handle", "cardFront", "titleSize", "noteSize", "tabStyle", "dotGap", "numAlign", "liftColor", "accent", "chooseY", "chooseUp", "chooseDur", "backDur"].forEach((x) => delete v[x]); localStorage.setItem(k, JSON.stringify(v)); localStorage.setItem("studio-drawer-migrated", MIGRATE); } } catch {}
   return createProtoTab({
     canvas, onZoom, id: "drawer", css: DRAWER_CSS,
     title: "Case studies drawer",
@@ -112,7 +112,8 @@ export function createDrawer({ canvas, onZoom }) {
           toggle("paper", "On the front"), num("paperAmt", "Strength", 0, 1, 0.01), num("paperScale", "Size", 20, 200, 1),
           sub("Layers"), num("paperMottle", "Blotches", 0, 3, 0.05), num("paperFibres", "Fibre streaks", 0, 3, 0.05), num("paperStrands", "Loose fibres", 0, 3, 0.05),
           num("paperGrain", "Grain", 0, 3, 0.05), num("paperSpecks", "Specks", 0, 3, 0.05), num("paperTooth", "Tooth (emboss)", 0, 3, 0.05), num("paperSeed", "Variation", 1, 20, 1)),
-        sec({ title: "Drawer", tab: "Design" }, ["drawerW", "frontH", "baseY", "corner", "depth", "sideH", "backH"],
+        sec({ title: "Drawer", tab: "Design" }, ["anchor", "drawerW", "frontH", "baseY", "corner", "depth", "sideH", "backH"],
+          toggle("anchor", "Keep the bottom on the line"),
           sub("Size"), num("drawerW", "Width", 40, 95, 1, "%"), num("frontH", "Front height", 15, 70, 0.5, "%"), num("baseY", "From bottom", 0, 40, 0.5, "%"), num("corner", "Corners", 0, 6, 0.1),
           sub("Inside"), num("depth", "Space behind", 0, 40, 0.5), num("sideH", "Sides", 0.4, 1.1, 0.01, "× front"), num("backH", "Back height", 0.2, 1, 0.01, "× front")),
         sec({ title: "Files", tab: "Design" }, ["count", "divH", "inset", "ink", "hairline", "tabR", "peekC", "stepC"],
