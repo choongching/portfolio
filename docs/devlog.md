@@ -7,6 +7,32 @@ Newest first. Started at #33; earlier work is in `git log` only.
 
 ---
 
+## 2026-12-20 — (`copy/profile-refresh`) · Home card and About rewritten from CC's newest profile
+
+**Why:** CC refined their profile (resume v1.6, LinkedIn, story brief) and wants the site written
+fresh from it, not patched. The career folder is the source of truth.
+
+**What:**
+- Home card: "I'm CC Teo. I design how enterprise retailers work with AI agents that get raw product
+  data enriched, checked and ready to go live." Hover keywords updated to match.
+- About intro: 12+ years and the range (AI, retail, travel, streaming), then Trustana, then Commerce
+  Agents. Trustana entry: both titles (Senior, then Lead) and DAM added.
+- Availability: "full-time, part-time, or contract", on the status card and at the bottom of About
+  only, not in the intro.
+- `text-wrap: pretty` on About text, so no single word sits alone on a last line.
+
+**Decided (CC):**
+- Three levels of copy. **Headlines** say what CC designs and for whom. **Statements** (intros,
+  summaries) carry years, range and "only designer when Graas acquired the company". **Details**
+  (job entries, the resume) carry tools, the codebase, PIM and DAM, customer names.
+- "Codebase" never leads: "right now it's not adding value".
+- 12+ years everywhere, "Product Designer" as the title, "zero to one" once in body text.
+- "Ready to go live", not "list": the agents do listing prep.
+
+**Still to do:** `/resume`, meta descriptions and JSON-LD (still "13 years"), the link preview
+headline, the LinkedIn card keywords, the 404 title, `llms.txt`, the README and the `write-cc-copy`
+facts.
+
 ## 2026-11-29 — (`docs/tidy-skills-folder`) · Skills and docs tidied after the Case studies folder and drawer
 
 **Why:** CC: "let's tidy up our skills after we've done the folder animation part".
