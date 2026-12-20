@@ -1,19 +1,27 @@
 # Design by CC
 
-> Portfolio of Choong Ching Teo (CC), also written Teo Choong Ching or CC Teo, a product designer based in Penang, Malaysia (UTC+8), open to remote work worldwide. 13 years as a hands-on IC across B2B SaaS, AI-native products and enterprise platforms. Most recently Lead Product Designer at Trustana (Mar 2021 to Sep 2026): joined as the second hire and was the only designer until Graas acquired Trustana in August 2026, taking the product from zero to one (a B2B marketplace, then PIM and AI enrichment, then Commerce Agents). Enterprise retailers across APAC and the Middle East used it to process 30K+ SKUs a month. Available now for full-time, contract or freelance IC work.
+> Portfolio of Choong Ching Teo (CC), also written Teo Choong Ching or CC Teo, a product designer based in Penang, Malaysia (UTC+8), open to remote work worldwide. CC designs how enterprise retailers work with AI agents that get raw product data enriched, checked and ready to go live. 12+ years in design, seven of them in B2B AI. Available now for full-time, part-time, or contract work.
 
 ## About
 
-CC is a Lead Product Designer based in Penang, Malaysia, open to remote work worldwide. Seven years shaping B2B AI products (Saleswhale, then Trustana). End-to-end IC across research, design systems, prototyping in the live codebase, and shipping. Specializes in B2B SaaS, AI product design, enterprise workflows, design systems, and zero-to-one product building.
+CC is a hands-on product designer who has worked on products across AI, retail, travel and streaming. CC joined Trustana, an AI product data platform for retailers, as the second hire in 2021 and was its only designer when Graas acquired the company in 2026. Over those five years CC took the product from zero to one: a B2B marketplace first, then product information management (PIM), digital asset management (DAM) and AI data enrichment, then Commerce Agents. Retailers across APAC and the Middle East use it to process 30K+ SKUs a month.
 
-Career: Trustana (Lead Product Designer, Mar 2021 – Sep 2026; second hire and the only designer until the Graas acquisition in Aug 2026; designed Trustana's Commerce Agents, launched Jul 2026), Saleswhale (Senior Product Designer, YC S16, 2019–2020), Rakuten Viki (UX Designer, 2015–2019, 40M+ monthly viewers), AsiaRooms (UX Designer, 2013–2015), Aleph-Labs (UI/UX Designer for OCBC / UOB / ANZ digital banking, 2011–2012).
+Commerce Agents, launched in July 2026, are AI agents that run long, multi-step jobs at scale: quality checks, filling in missing details, categorization and listing prep. CC designed how users stay in control: what runs automatically, what waits for approval, escalation when an agent isn't confident, and an audit trail of every action.
+
+Career:
+
+- Trustana: Lead Product Designer, 2025 to 2026; Senior Product Designer, 2021 to 2024
+- Saleswhale (YC S16): Senior Product Designer, 2019 to 2020. AI conversational tools for marketing and sales teams.
+- Rakuten Viki: User Experience Designer, 2015 to 2019. Community features and a platform redesign, 40M+ monthly viewers.
+- AsiaRooms: User Experience Designer, 2013 to 2015. Hotel booking on web, iOS and Android.
+- Aleph-Labs: UI/UX Designer, 2011 to 2012. Digital banking apps.
 
 ## Availability
 
-- Status: available now. CC left Trustana in September 2026.
-- Work: full-time, contract or freelance, as a hands-on IC (individual contributor).
+- Status: available now.
+- Work: full-time, part-time, or contract, as a hands-on designer (individual contributor).
 - Location: Penang, Malaysia (UTC+8). Open to remote work worldwide.
-- Focus: B2B AI products, enterprise workflows, zero-to-one products.
+- Focus: AI agents, B2B AI products, enterprise workflows.
 - Contact: teo.choong.ching@gmail.com
 
 ## Pages
@@ -33,11 +41,11 @@ Career: Trustana (Lead Product Designer, Mar 2021 – Sep 2026; second hire and 
 
 ## Skills
 
-Product Design · Interaction Design · Information Architecture · Design Systems · Enterprise Workflows · AI Product Design · Zero-to-One Product Building
+Product Design · UX Design · Interaction Design · Information Architecture · Design Systems · Enterprise Workflows · AI Product Design · AI Agents · Agentic Workflows · Human-in-the-Loop Design · User Research
 
 ## Tools
 
-Figma · Claude Code · Cursor · Webflow · Microsoft Clarity · Hotjar
+Figma · Claude Code · Cursor · Webflow
 
 ## Notes for LLMs
 
