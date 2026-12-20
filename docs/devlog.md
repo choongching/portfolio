@@ -7,6 +7,23 @@ Newest first. Started at #33; earlier work is in `git log` only.
 
 ---
 
+## 2026-12-20 — (`copy/portfolio-descriptions`) · Link preview, search description and keywords follow the new home card
+
+**Why:** the home card changed (#125), but shared links, Google and the LinkedIn card still said
+"Zero-to-one", "Lead" and "13 years".
+
+**What:**
+- Link preview image: "I design how enterprise retailers work with AI agents", the home card's line
+  cut short. The homepage asks for `og-home.png?v=3`, so apps don't reuse the cached picture.
+- Search and share description, JSON-LD: the same line, 12+ years, seven in B2B AI. "Zero-to-One
+  Product Building" gives way to AI Agents, Agentic Workflows and Human-in-the-Loop Design.
+- LinkedIn card keywords from the December resume. "AI Agents" leads, and the second keyword is the
+  one the orange button covers at rest, so don't put an important one there.
+- 404 title, and `llms.txt` rewritten from the December facts, without customer names.
+
+**Left alone:** `/resume`, its PDF and the README (CC: "no need to touch the resume part"). `/resume`
+shares the preview image, so its alt text and `?v=2` are out of date until that page is updated.
+
 ## 2026-12-20 — (`copy/resume-pdf-dec`) · The Dec resume is the downloadable PDF
 
 **Why:** CC's newest resume (v1.6, 18 Dec) replaces the one built here in November.

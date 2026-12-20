@@ -25,7 +25,8 @@ Don't delete `docs/og/` or replace the editor with hand-edited values.
 
 ## The design (CC's pick, direction 128, tuned by CC in the editor)
 
-The line "Zero-to-one product designer for AI products and enterprise teams" in a tile, then
+The line "I design how enterprise retailers work with AI agents" (the home card's line, cut short,
+2026-12-20) in a tile, then
 two "C"s drawn as tiles with a horizontal cut line, inside a frame. Greys, calm and muted.
 The wordmark "designby.cc" sits bottom left of the line tile. The current values are in
 `og-design.js`; read them there, don't restate them in docs.
