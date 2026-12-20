@@ -7,6 +7,20 @@ Newest first. Started at #33; earlier work is in `git log` only.
 
 ---
 
+## 2026-12-20 — (`copy/resume-pdf-dec`) · The Dec resume is the downloadable PDF
+
+**Why:** CC's newest resume (v1.6, 18 Dec) replaces the one built here in November.
+
+**What:** `public/resume.pdf` is now CC's own file from the career folder (`current/senior`), used as
+is. The download name doesn't change.
+
+**Know before touching it:**
+- **Don't run `pnpm resume:pdf`.** It rebuilds the PDF from `docs/resume/resume-pdf.html`, which is
+  still the November text, and would overwrite this file. Retire or rewire it with `/resume`.
+- `pnpm resume:check` reports 3 failures, shown to CC, who chose to use the file as is: role lines
+  use a tab and a hyphen instead of `| ... –`, there's no PDF title, and the links aren't clickable.
+  The rest passes (2 pages, selectable text, standard headers in order, embedded fonts).
+
 ## 2026-12-20 — (`copy/profile-refresh`) · Home card and About rewritten from CC's newest profile
 
 **Why:** CC refined their profile (resume v1.6, LinkedIn, story brief) and wants the site written
