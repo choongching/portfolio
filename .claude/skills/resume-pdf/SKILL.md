@@ -9,6 +9,10 @@ description: Edit, rebuild and ATS-check CC's resume PDF (public/resume.pdf, bui
 parse. **CC's rule (2026-11-25): every edit to the PDF must leave it ATS-ready.** Run the check
 after every change and show CC the result before committing.
 
+> **Since 2026-12-20 the live PDF is CC's own file** (career folder, `current/senior`), not built from
+> the source below. Don't run `pnpm resume:pdf` until the source is retired or updated: it would
+> overwrite the PDF with November's text. `pnpm resume:check` reports 3 failures CC has accepted.
+
 ## Where things live
 
 - Source: `docs/resume/resume-pdf.html`. Edit this, never the PDF.
