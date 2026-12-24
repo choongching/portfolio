@@ -145,14 +145,15 @@ export function createProtoTab({ canvas, onZoom, id, css, title, about, hint, de
     // the frames: desktop and phone, or the tab's own list (e.g. variants side by side)
     const specs = framesOf?.(S) || [{ name: "Desktop", w: S.cardW, touch: false, note: "design size, before the slider scales it" }, { name: "Phone", w: S.phoneW, touch: true, note: "tap instead of hover" }];
     let x = 0;
-    const frameOf = ({ name, w, touch, note, over, box }) => {
+    const frameOf = ({ name, w, touch, note, over, box, padBottom }) => {
       const c = createCard({ ...S, ...over }, w, { touch }); c.el.dataset.card = "";
       const H = Math.round(w * S.ratio), stubW = S.showNeighbours ? Math.round(w * 0.35) : 0;
       let stage, fw, fh, size;
       if (box) {
-        // a fixed frame (e.g. Dribbble's 4:3), the card centred in it on the page colour
+        // a fixed frame (e.g. Dribbble's 4:3), the card centred in it on the page colour; with padBottom, it stands
+        // that far above the frame's bottom instead
         [fw, fh] = box;
-        stage = h("div", { class: "fo-stage", style: `background:${S.pageBg};width:${fw}px;height:${fh}px;padding:0;align-items:center;justify-content:center;box-sizing:border-box` }, c.el);
+        stage = h("div", { class: "fo-stage", style: `background:${S.pageBg};width:${fw}px;height:${fh}px;padding:0;${padBottom != null ? `align-items:flex-end;padding-bottom:${padBottom}px` : "align-items:center"};justify-content:center;box-sizing:border-box` }, c.el);
         size = `${fw} × ${fh}`;
       } else {
         const stub = () => (S.showNeighbours ? h("div", { class: "fo-stub", style: `width:${stubW}px;height:${H}px;border-radius:${(S.radius * w) / 100}px` }) : null);

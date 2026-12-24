@@ -42,9 +42,13 @@ export function createDrawer({ canvas, onZoom }) {
       // in a Dribbble frame the card is drawn larger (it fills the frame's height), so the drawer reads in the shot
       // canvas titles: one plain word each (CC: "keep them simple one word label style")
       const box = S.dribbble ? [1200, 900] : null, note = null, word = { cabinet: "Cabinet", card: "Index", tab: "Tab" };
-      const w = S.dribbble ? Math.round(880 / S.ratio) : S.cardW;
-      if (S.compare) return LOOKS.map(([look]) => ({ name: word[look], w, touch: false, note, over: { look }, box }));
-      return S.dribbble ? [{ name: word[S.look], w, touch: false, note, box }] : null;
+      // the two live frames: a gap under the drawer (CC, 2026-11-29: "more bottom gaps, so that they look
+      // presentable, just for these two"). The card keeps its top 10 px down and gets shorter, so a file rising out
+      // of the drawer is never cut off at the frame's top; the state rows and covers keep 880
+      const padBottom = S.dribbble ? S.liveBottom : null;
+      const w = S.dribbble ? Math.round((890 - S.liveBottom) / S.ratio) : S.cardW;
+      if (S.compare) return LOOKS.map(([look]) => ({ name: word[look], w, touch: false, note, over: { look }, box, padBottom }));
+      return S.dribbble ? [{ name: word[S.look], w, touch: false, note, box, padBottom }] : null;
     },
     // every state as a static frame, a row per look, below the two live frames (CC, 2026-11-28)
     gallery: (S) => {
@@ -165,6 +169,8 @@ export function createDrawer({ canvas, onZoom }) {
           num("chooseW", "Size in front", 50, 100, 1, "%"), num("chooseY", "Rests at", 30, 70, 1, "% down"), num("chooseShadow", "Shadow", 0, 2, 0.05),
           sub("Timing"), num("chooseUp", "Out of drawer", 0.1, 1, 0.01, "s"), num("chooseDur", "To the front", 0.2, 1.5, 0.01, "s"), num("backDur", "Putting back", 0.2, 1.5, 0.01, "s")),
         // ---- Canvas ----
+        sec({ title: "Live frames", tab: "Canvas" }, ["liveBottom"],
+          num("liveBottom", "Bottom gap", 0, 300, 1, "px")),
         sec({ title: "Card and page", tab: "Canvas" }, ["pageBg", "ratio", "showCard", "showNeighbours", "stateFrames"],
           color("pageBg", "Page"), num("ratio", "Card height", 0.6, 1.6, 0.01, "×"),
           toggle("showCard", "Card background"), toggle("showNeighbours", "Cards beside it"), toggle("stateFrames", "Every state below")),

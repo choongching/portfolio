@@ -13,6 +13,8 @@ import { paperTile } from "./paper.js";
 
 export const DRAWER_DEFAULTS = {
   // card
+  // (studio only) the gap under the drawer in the two live Dribbble frames, in px
+  liveBottom: 110,
   cardW: 589, ratio: 1.14, phoneW: 350, dribbble: true, pageBg: "#d4d5d9", cardBg: "#ffffff", showCard: false, showNeighbours: false, radius: 2.7,
   // drawer
   // taller, same width (CC, 2026-11-27)

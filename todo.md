@@ -7,8 +7,7 @@ Last updated: 2026-12-24
 
 ## Now
 
-- [ ] Review and merge the open studio PR (#124): bottom gap under the drawer in the two Live frames.
-  Its devlog entry now belongs in `docs/devlog/2026-11.md`
+Nothing in progress.
 
 ## Next steps
 
