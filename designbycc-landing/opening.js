@@ -6,7 +6,7 @@
    wordmark flies into the header with the logo intro's own timing while the site's intro plays
    (main.js waits on window.siteOpening.done and hands the logo to flyHome()).
    Explored in designbycc-landing/_swap-lab.html (local); research/2026-11-23-devday-opening-
-   letters-spike.md and docs/devlog.md hold the decisions. Motion language: three eases (ENTER
+   letters-spike.md and docs/devlog/2026-11.md hold the decisions. Motion language: three eases (ENTER
    expo.out, ACCEL power2.in, SPRING elastic) and a 120 bpm grid for the cuts.
    Who gets it: the inline script in index.html adds .has-opening (home, no #about/#contact, not
    reduced motion; ?opening=1 / ?opening=0 force it on or off). A click

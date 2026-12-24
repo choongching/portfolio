@@ -14,7 +14,7 @@ tags: [preloader, motion, opening, performance, editor, landing]
 Decision record for the home preloader shipped in #101 (2026-11-25). It covers what CC asked
 for, what was tried and rejected, and why the code is shaped the way it is, so the decisions can
 be revisited without replaying the session. How to use the tools: the `preloader` skill. The
-change summary: `docs/devlog.md` (`feat/preloader`).
+change summary: `docs/devlog/2026-11.md` (`feat/preloader`).
 
 ## The brief
 

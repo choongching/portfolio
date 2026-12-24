@@ -7,7 +7,8 @@ Last updated: 2026-12-24
 
 ## Now
 
-- [ ] Review and merge the open studio PR (#124): bottom gap under the drawer in the two Live frames
+- [ ] Review and merge the open studio PR (#124): bottom gap under the drawer in the two Live frames.
+  Its devlog entry now belongs in `docs/devlog/2026-11.md`
 
 ## Next steps
 
@@ -26,6 +27,7 @@ Last updated: 2026-12-24
 **Site**
 - [ ] Update the facts in the `write-cc-copy` skill: it still says thirteen years and quotes the old home card
 - [ ] Turn off email obfuscation in Cloudflare: it rewrites the About page's mailto (CC)
+- [ ] A smaller Trustana video for phones: they download the full 13 MB file today
 
 ## On hold
 
@@ -41,6 +43,8 @@ Last updated: 2026-12-24
 - **Resume PDF (2026-12-20):** CC's own December file, used as is. Don't run `pnpm resume:pdf`: it
   would overwrite it with the November text.
 - **Case studies card (2026-11-29):** the brown drawer is live; the blue folder is studio-only.
+- **Run agent demo video (2026-12-24):** keep `public/media/run-agent-demo.mp4` and its poster, even
+  though the site doesn't use them now.
 - **Visibility dashboard (2026-11-25):** stays local, no desktop app.
 
 ## Open questions

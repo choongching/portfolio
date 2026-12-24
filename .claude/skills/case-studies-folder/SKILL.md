@@ -181,4 +181,4 @@ front could blur the papers), papers floating up and bobbing, the hovered one ti
 the mouse, a light wash on the others. CC moved away from it: "move away from the polished 3D
 look". Still true for any card: the **#117 slider jump** (a focusable card scrolled the slider on
 the first click; fixed engine-wide, `reveal()` only on `:focus-visible`). The full record:
-`docs/devlog.md` (`feat/case-study-folder`, `feat/case-study-card`).
+`docs/devlog/2026-11.md` (`feat/case-study-folder`, `feat/case-study-card`).
