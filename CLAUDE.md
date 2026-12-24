@@ -1,5 +1,7 @@
 # designby.cc: standing rules
 
+@todo.md
+
 ## Copy
 
 - No em dashes in any copy. Use a colon or rephrase.
@@ -8,6 +10,9 @@
 ## Process
 
 - One change = one branch = one PR = one devlog entry (`docs/devlog.md`, newest first).
+- Keep `todo.md` current: update it in the same turn whenever a task is added, started, finished or
+  dropped, a decision is made, or the next steps change. Remove finished items (the devlog keeps the
+  history) and refresh its "Last updated" date. The repo is public: nothing private goes in it.
 - Handoff notes from Cowork live in `research/` with a dated filename (`YYYY-MM-DD-<slug>.md`).
 
 ## Media

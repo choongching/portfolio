@@ -7,6 +7,15 @@ Newest first. Started at #33; earlier work is in `git log` only.
 
 ---
 
+## 2026-12-24 — (`docs/todo-file`) · `todo.md`: tasks, decisions and next steps in one place
+
+**Why:** CC asked for one file to track what's open. Open items were scattered across devlog
+entries and research notes.
+
+**What:** `todo.md` at the root, filled from the open items already on record, and imported by
+`CLAUDE.md` (`@todo.md`) so every session starts with it. New rule in `CLAUDE.md`: update it as
+things change. It holds only what's current; the reasoning stays here.
+
 ## 2026-12-20 — (`copy/portfolio-descriptions`) · Link preview, search description and keywords follow the new home card
 
 **Why:** the home card changed (#125), but shared links, Google and the LinkedIn card still said
