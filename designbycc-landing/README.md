@@ -28,6 +28,26 @@ pnpm preview:site   # build, then serve dist/ the way Cloudflare Pages does: htt
   ship, and HTML comments are stripped from the built pages.
 - Without JavaScript, `public/noscript.css` shows the About page as a plain document.
 
+## Files
+
+| File | What it does |
+|---|---|
+| `index.html` | Every card and page. Each card is written twice: desktop and mobile |
+| `site.js` | Entry point: loads the scripts below in order |
+| `main.js` | The slider, the intro and the page transitions |
+| `opening.js`, `opening.css` | The opening animation on each home visit |
+| `preloader/` | The preloader, loaded before everything else |
+| `logo-eyes.js` | The header logo that turns into eyes |
+| `case-drawer.js`, `paper.js` | The Case studies drawer card and its paper texture |
+| `linkedin-spiral.js` | The LinkedIn card |
+| `pipeline-bottleneck.js` | The Pipeline card (hidden since 2026-11-26, kept) |
+| `resume-overlay.js` | Opens `/resume` over the site |
+| `styles.css`, `about.css` | Site styles and the About page's |
+| `site-design.js`, `site-design.css`, `site-tweaks.json`, `site-tweaks.css` | Settings saved by the motion studio (`pnpm studio`): change them there |
+| `site-look.js`, `site-logo.js`, `gsap-globals.js` | Small shared helpers |
+| `404.html`, `404.css` | The not-found page |
+| `case-folder.js`, `preloader-tuner.js` | Not on the site: the old folder card (studio only) and the logo tuner (dev only) |
+
 ## Page transitions
 
 Card clicks reproduce the origin's barba `sliderTransition` (spec in the research doc):
@@ -44,7 +64,7 @@ navigate normally, as on the origin.
 
 The visual system is no longer the origin site's own — it was swapped to the **curated.supply**
 token system (light monochrome: bg `#f2f2f2`, surfaces `#fff`, ink `#141414`, secondary
-`#737373`; **Switzer** (Fontshare FFL) for display/body + **Geist Mono** (SIL OFL) for labels, local variable woff2s in `fonts/`; radii
+`#737373`; **Switzer** (Fontshare FFL) for display/body + **Geist Mono** (SIL OFL) for labels, local variable woff2s in `public/fonts/`; radii
 8/16px; signature ease `cubic-bezier(.44,0,.56,1)`) per
 `research/2026-07-19-curated-supply-styleguide.md`. All UX/mechanics (engine math, intro,
 transitions) are unchanged; page-layer washes are normalized to an ink inversion

@@ -127,7 +127,7 @@ pnpm preview:site  # build, then serve dist/ like Cloudflare Pages on :8788
 pnpm og:edit       # the link-preview image editor (Save re-renders public/og-home.png)
 pnpm og:images     # re-render public/og-home.png without the editor
 pnpm preloader:edit  # the preloader motion editor (logo size and place: localhost:8080/?tune)
-pnpm resume:pdf    # rebuild public/resume.pdf from docs/resume/resume-pdf.html, then ATS-check it
+pnpm resume:pdf    # DON'T RUN for now: it would overwrite the current resume.pdf with older text
 pnpm resume:check  # the ATS check alone (pages, headers, reading order, fonts, links)
 pnpm visibility    # the internal dashboard: traffic, Google search, site health
 pnpm studio        # the motion studio: watch and tweak the home intro and the card style
@@ -137,14 +137,16 @@ pnpm studio        # the motion studio: watch and tweak the home intro and the c
 
 | | |
 |---|---|
-| `docs/devlog.md` | What changed and why, newest first. **Starts with a "Where we are" block** — read this first when picking work back up. |
+| `docs/devlog.md` | What changed and why, newest first. Older months are in `docs/devlog/`. |
+| `todo.md` | Open tasks, decisions and next steps. Start here when picking work back up. |
+| `CLAUDE.md` | Standing rules and a map of the repo, for Claude and other agents. |
 | `docs/asset-guidelines.md` | Type and colour tokens, image and video rules. |
 | `docs/og/` | The link-preview image (`og-home.png`): its settings, renderer and editor. |
 | `docs/preloader/` | The preloader's motion editor; the preloader itself is `designbycc-landing/preloader/` (the `preloader` skill). |
-| `docs/resume/` | The resume PDF's source and build script. Every build is ATS-checked (the `resume-pdf` skill). |
+| `docs/resume/` | The resume PDF's source and build script. Out of date since 2026-12-20: the live PDF is a separate file (the `resume-pdf` skill). |
 | `docs/visibility/` | The internal dashboard tool (the `visibility` skill). |
 | `docs/studio/` | The motion studio: the intro's timing and the card style, saved to `designbycc-landing/site-design.js` (the `motion-studio` skill). |
-| `research/` | Reverse-engineering specs behind the interaction study. |
+| `research/` | Dated studies, plans and handoffs. Its README says what came of each. |
 | `.claude/skills/` | Repeatable procedures: cards and page transitions, media swaps, the hero video, headless checks, SEO, the link-preview image, copy. |
 
 `designbycc-landing/` has its own README.
@@ -163,7 +165,7 @@ Hosted on **Cloudflare Pages** at [designcc.pages.dev](https://designcc.pages.de
 
 This is a media-heavy portfolio (images, looping videos, downloadable PDF) intended to live online for years, so bandwidth is the cost lever that matters most.
 
-- **Cloudflare Pages free tier offers truly unlimited bandwidth** for static assets, which no other major static host matches. The only practical limits are a 25 MB per-file cap (irrelevant since videos here stay under 3 MB by design) and 500 builds per month.
+- **Cloudflare Pages free tier offers truly unlimited bandwidth** for static assets, which no other major static host matches. The only practical limits are a 25 MB per-file cap (the largest file, the Trustana video, is about 15 MB) and 500 builds per month.
 - **Vercel and Netlify** meter bandwidth aggressively on their free tiers (~100 GB/month), and both have shifted pricing multiple times in recent years. Vercel additionally meters "Image Optimization" as a separate service that can rack up surprise charges.
 - **GitHub Pages** is fine for low-traffic personal sites but has a 100 GB soft monthly cap and a 1 GB total site-size limit — workable for years but ceiling-bound, and lacks PR preview deployments.
 

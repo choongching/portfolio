@@ -15,11 +15,12 @@
   const W = 600;
   const H = 678; // the card's 113% ratio box
   const BUBBLE_TEXT = "Connect with me on LinkedIn";
-  // Keywords from CC's resume (designby.cc/resume), looping like a ticker.
+  // Keywords from CC's December resume, looping like a ticker. About 200 characters keeps the type size;
+  // at rest the orange button covers the second one.
   const KEYWORDS = [
-    "Lead Product Designer", "B2B AI Products", "0-to-1 Builder", "AI Product Design",
-    "Enterprise Workflows", "Design Systems", "AI Data Enrichment", "Bulk Data Workflows",
-    "Claude Code", "Figma", "User Research",
+    "AI Agents", "Prototyping", "Product Designer", "Agentic Workflows", "B2B SaaS",
+    "Human-in-the-Loop Design", "Enterprise Workflows", "Design Systems", "PIM",
+    "AI Data Enrichment", "Figma", "Claude Code",
   ];
   const SEP = " \u00b7 ";
   const SPIRAL_TEXT = KEYWORDS.join(SEP);
