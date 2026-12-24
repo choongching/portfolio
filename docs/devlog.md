@@ -30,8 +30,11 @@ you and other agents to read".
 - `designbycc-landing/README.md`: what each file does.
 - Corrected: comments calling the live site a "private interaction study", the fonts' location, the
   largest video's size, and `pnpm resume:pdf`, now marked "don't run".
+- Removed the local `.agents/` folder (never in git), an older copy of the skills. `.claude/skills/` is
+  the only set now.
 
-**Left alone:** no files deleted, and no site code changed, only comments. `/resume` and the README's
+**Left alone:** no tracked files deleted, and no site code changed, only comments. The unused
+`run-agent-demo` video stays (CC). `/resume` and the README's
 profile text are on hold (CC).
 
 ## 2026-12-24 — (`docs/todo-file`) · `todo.md`: tasks, decisions and next steps in one place
