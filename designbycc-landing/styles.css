@@ -1,6 +1,6 @@
-/* designbycc landing — private interaction study.
+/* designby.cc: the live site's styles.
    Own implementation from the measured spec in research/2026-07-18-smlxl-landing-recreation.md.
-   Restyled 2026-07-19 to the curated.supply token system (light monochrome, Geist/Geist Mono)
+   Restyled 2026-07-19 to the curated.supply token system (light monochrome, Switzer/Geist Mono)
    per research/2026-07-19-curated-supply-styleguide.md. UX/mechanics unchanged. */
 
 @font-face {

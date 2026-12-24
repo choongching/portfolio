@@ -2,7 +2,7 @@
 
 **Outcome (2026-11-24):** this letter build stayed in its lab (`_opening-lab.html`, local). The
 opening that shipped is a different idea, the swap lab's (a doodle, media cuts, the bots; #94 and
-#96, see `docs/devlog.md`). Kept as the record of how the reference builds its letters.
+#96, see `docs/devlog/2026-11.md`). Kept as the record of how the reference builds its letters.
 
 Spike date: 2026-11-23. Reference: CC's screen recording `~/Desktop/OpenAI Dev Day Opening
 Animation.mov` (2030 × 1168, 60 fps, 646 frames, 11.3 s, no audio). Goal: understand how each
